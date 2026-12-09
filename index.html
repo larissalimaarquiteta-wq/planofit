@@ -8,7 +8,7 @@
 <title>Plano de Refeição e Treino Web</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
 :root{--bg:#eef3ee;--surface:#ffffff;--surface2:#e6efe7;--ink:#14231a;--muted:#5a6b5f;--line:#d5e0d6;--green:#14532d;--greenRgb:20,83,45;--green2:#1b7a43;--orange:#e86a2c;--yellow:#ffb703;--red:#c0392b;--radius:18px}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1712;--surface:#18251c;--surface2:#1f3125;--ink:#eef6f0;--muted:#a8bcad;--line:#2c4233;--green:#7bd99a;--greenRgb:123,217,154;--green2:#4ade80}}
@@ -87,8 +87,20 @@ label{font-weight:700;font-size:13px;display:block;margin-bottom:6px}input,selec
 .exRow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .timer{background:#14231a;color:#fff;border-radius:20px;padding:22px;text-align:center}.timer .big{font-size:64px;font-weight:800;font-family:Sora}.timer button{border-radius:999px;border:0;padding:12px 18px;font-weight:800;margin:4px}
 .shop{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.shop ul{list-style:none;padding:0;margin:8px 0}.shop li{padding:9px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}.dot{width:10px;height:10px;border-radius:50%;background:var(--orange);margin-top:7px;flex-shrink:0}
-.alert{border-radius:14px;padding:14px;margin:10px 0;background:#fff3e6;color:#7a3a00;border:1px solid #ffd8ad}@media(prefers-color-scheme:dark){.alert{background:#332211;color:#ffd8ad}}
-.alert.ok{background:#e6f7ec;color:#14532d}@media(prefers-color-scheme:dark){.alert.ok{background:#17301f;color:#b9f0c9}}
+.alert{border-radius:14px;padding:14px;margin:10px 0;background:#fff3e6;color:#7a3a00;border:1px solid #ffd8ad;line-height:1.55;font-size:14px}@media(prefers-color-scheme:dark){.alert{background:#332211;color:#ffd8ad}}
+.alert.ok{background:#e6f7ec;color:#14532d;border-color:#bfe8cc}@media(prefers-color-scheme:dark){.alert.ok{background:#17301f;color:#b9f0c9;border-color:#2c5a3a}}
+.alert.info{background:var(--surface2);color:var(--ink);border-color:var(--line)}
+.alert.bad{background:#fdecea;color:#7a1f16;border-color:#f3c1bb}@media(prefers-color-scheme:dark){.alert.bad{background:#3a1d1a;color:#f5c6c0;border-color:#5c2e28}}
+.alertTag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.08);padding:3px 8px;border-radius:999px;margin-bottom:6px}
+.alert.ok .alertTag{background:rgba(20,83,45,.12)}
+.stepList{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.stepItem{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stepNum{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;font-family:Sora,sans-serif;margin-top:1px}
+.stepBody{flex:1;min-width:0}
+.stepBody p{margin:0;line-height:1.55;font-size:14px}
+.stepBtn{flex-shrink:0;background:var(--surface);border:1px solid var(--green2);color:var(--green);border-radius:999px;padding:9px 13px;font-weight:800;font-size:13px;white-space:nowrap;min-height:40px}
+.stepBtn:hover{background:var(--green);color:#fff}
+@media(max-width:640px){.stepItem{flex-wrap:wrap}.stepBtn{width:100%;text-align:center;margin-left:42px;width:calc(100% - 42px)}}
 .todayBalloon{background:#14532d;color:#fff;border:1px solid #14532d;border-radius:24px;padding:22px;margin:14px 0;overflow:hidden}
 .todayBalloon h2{color:#fff;font-size:28px;margin:6px 0 6px}
 .todayBalloon .tLabel{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--yellow)}
@@ -138,49 +150,54 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 .mChart{background:var(--surface2);border-radius:14px;padding:8px 6px 2px;margin-top:8px}
 @media(max-width:760px){.mPairs{grid-template-columns:1fr 1fr}}
 footer{padding:24px 0 10px;color:var(--muted);font-size:13px;line-height:1.6}
+.authGate{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px}
+body:not(.auth-locked) .authGate{display:none}
+body.auth-locked #appRoot{display:none}
+.authCard{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;max-width:430px;width:100%;box-shadow:0 18px 50px rgba(20,35,26,.14)}
+.authCard h1{font-size:30px;margin:14px 0 10px;letter-spacing:-.01em}
+.authText{color:var(--muted);line-height:1.6;margin:0 0 18px;font-size:15px}
+.passWrap{position:relative}
+.passWrap input{padding-right:54px}
+.eyeBtn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;min-height:44px;border:0;background:transparent;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);padding:0}
+.eyeBtn:hover{background:var(--surface2);color:var(--ink)}
+.eyeBtn svg{width:22px;height:22px;display:block}
+.authActions{display:flex;gap:10px;margin-top:4px}
+.authActions .btn{flex:1}
+.authMsg{border-radius:12px;padding:11px 13px;font-size:14px;line-height:1.5;margin:0 0 12px}
+.authMsg.error{background:#fdecea;color:#7a1f16;border:1px solid #f3c1bb}
+.authMsg.ok{background:#e6f7ec;color:#14532d;border:1px solid #bfe8cc}
+@media(prefers-color-scheme:dark){.authMsg.error{background:#3a1d1a;color:#f5c6c0;border-color:#5c2e28}.authMsg.ok{background:#17301f;color:#b9f0c9;border-color:#2c5a3a}}
+.sessionBar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 16px}
+.sessionBar .sInfo{font-size:13px;color:var(--muted);line-height:1.4}
+.sessionBar .sInfo b{color:var(--ink)}
 @media(max-width:900px){.exGrid{grid-template-columns:1fr 1fr}}
-.authWrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px 16px}
-.authCard{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;max-width:440px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.10)}
-.authCard h1{font-size:30px;margin:8px 0 8px}
-.authCard .authSub{color:var(--muted);line-height:1.6;font-size:14px;margin:0 0 18px}
-.authActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.authActions .btn{flex:1 1 160px}
-.authMsg{margin-top:14px;font-size:14px;line-height:1.6;border-radius:12px;padding:0}
-.authMsg.show{padding:12px 14px}
-.authMsg.err{background:#fdecea;color:#7a1f14;border:1px solid #f5c6c0}
-.authMsg.ok{background:#e6f7ec;color:#14532d;border:1px solid #b9e6c6}
-@media(prefers-color-scheme:dark){.authMsg.err{background:#3a1712;color:#ffb4a8}.authMsg.ok{background:#17301f;color:#b9f0c9}}
-.userBar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 16px;margin-bottom:14px}
-.userBar .uEmail{font-size:13px;font-weight:700;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62vw}
-.userBar .uEmail b{color:var(--ink)}
-.syncNote{font-size:12px;color:var(--muted);font-weight:700}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.heroText h1{font-size:34px}.heroImg{min-height:260px}.heroImg::before{background:linear-gradient(to bottom,rgba(var(--greenRgb),1) 0%,rgba(var(--greenRgb),.55) 16%,rgba(var(--greenRgb),0) 48%)}.heroImg img{object-position:50% 50%}.stats{grid-template-columns:1fr 1fr}.grid2,.grid3,.shop{grid-template-columns:1fr}.meal{grid-template-columns:1fr}nav.tabs{border-radius:18px}nav.tabs button{flex:1 1 30%}.wswitch{flex-direction:column}.wswitch button{flex:none}.exGrid{grid-template-columns:1fr}.exImg{height:200px;max-width:150px}.exImgWrap{padding:14px 14px 10px}.weekGrid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
-<body>
-<!-- LOGIN (Supabase) — o plano só aparece depois de entrar -->
-<div id="authGate" class="authWrap">
-  <div class="authCard">
+<body class="auth-locked">
+<div class="authGate" id="authGate">
+  <form class="authCard" id="authForm" novalidate>
     <span class="pill">PlanoFit</span>
     <h1>Entrar no seu plano</h1>
-    <p class="authSub">Entre com seu e-mail e senha para ver seu plano de refeição e treino. Seu perfil, check-ins, medições, escolhas de refeições e progresso dos exercícios ficam salvos na sua conta e voltam do mesmo jeito quando você entrar de novo, em qualquer aparelho.</p>
-    <form id="authForm" onsubmit="return false;">
-      <div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email" placeholder="voce@email.com" required></div>
-      <div class="field"><label for="authPassword">Senha</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Sua senha" required></div>
-      <div class="authActions">
-        <button type="button" class="btn green" id="btnLogin" onclick="handleLogin()">Entrar</button>
-        <button type="button" class="btn secondary" id="btnSignup" onclick="handleSignup()">Criar conta</button>
+    <p class="authText">Entre com seu e-mail e senha para ver seu plano de refeição e treino. Seu perfil, check-ins, medições, escolhas de refeições e progresso dos exercícios ficam salvos na sua conta e voltam do mesmo jeito quando você entrar de novo, em qualquer aparelho.</p>
+    <div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email" placeholder="voce@email.com"></div>
+    <div class="field"><label for="authPassword">Senha</label>
+      <div class="passWrap">
+        <input id="authPassword" type="password" autocomplete="current-password" placeholder="Sua senha">
+        <button type="button" class="eyeBtn" id="togglePass" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
       </div>
-      <div id="authMsg" class="authMsg" role="status" aria-live="polite"></div>
-      <p class="small" id="authLoading" style="margin-top:12px">Verificando sua sessão…</p>
-    </form>
-  </div>
+    </div>
+    <p id="authMsg" class="authMsg" role="alert" style="display:none"></p>
+    <div class="authActions">
+      <button type="submit" class="btn green" id="btnSignIn">Entrar</button>
+      <button type="button" class="btn secondary" id="btnSignUp">Criar conta</button>
+    </div>
+  </form>
 </div>
-
-<div class="wrap" id="appRoot" style="display:none">
-  <div class="userBar">
-    <span class="uEmail">Logado como <b id="userEmailLabel">—</b> <span class="syncNote" id="syncNote"></span></span>
-    <button type="button" class="btn secondary" style="min-height:40px;padding:8px 16px" onclick="handleLogout()">Sair</button>
+<div class="wrap" id="appRoot">
+  <div class="sessionBar">
+    <span class="sInfo">Logado como <b id="sessionEmail"></b> • <span id="cloudStatus">seus dados ficam salvos na sua conta</span></span>
+    <button type="button" class="btn secondary" id="btnSignOut" style="min-height:40px;padding:8px 18px">Sair</button>
   </div>
   <div class="hero">
     <div class="heroText">
@@ -229,12 +246,13 @@ footer{padding:24px 0 10px;color:var(--muted);font-size:13px;line-height:1.6}
       <div id="checkinList"></div>
     </div>
     <div class="card" id="todayAlertsCard">
-      <h2>Alertas e próximos passos automáticos</h2>
-      <p class="small">Atualizados sozinhos a cada check-in, a cada salvamento do Perfil e conforme o treino de hoje — sem você precisar abrir o Relatório. O relatório completo, com evolução × adesão, continua na aba Relatório.</p>
+      <h2>Alertas e próximos passos</h2>
+      <p class="small">Os alertas nascem dos seus dados de verdade — check-ins, medições da balança e treinos — comparados com as suas metas: proteína da semana, treinos planejados na sua divisão, ritmo de refeições e a semana anterior. Eles se atualizam sozinhos a cada check-in, medição salva e treino de hoje. Abaixo, cada próximo passo tem um botão que leva direto para a aba certa.</p>
       <div id="hojeAlertsBox"></div>
-      <h3 style="margin-top:16px">Próximos passos</h3>
-      <ol id="hojeNextSteps" style="line-height:1.9;margin:8px 0 0;padding-left:22px"></ol>
-      <button type="button" class="btn secondary" style="margin-top:14px" onclick="go('relatorio')">Ver relatório completo</button>
+      <h3 style="margin-top:20px">Próximos passos</h3>
+      <p class="small">Na ordem do que mais impacta seu resultado agora. Toque no botão de cada passo para ir direto resolver.</p>
+      <div id="hojeNextSteps" class="stepList"></div>
+      <button type="button" class="btn secondary" style="margin-top:14px" onclick="go('relatorio')">Ver relatório completo da semana</button>
     </div>
     <div class="card"><h3>Método dos 3 pilares</h3><p class="small">1. <strong>Proteína primeiro</strong> — 30 a 50 g por refeição, começando no café da manhã.<br>2. <strong>Músculo é o órgão da longevidade</strong> — treino de força progressivo, com carga registrada.<br>3. <strong>Consistência vence perfeição</strong> — check-in diário e ajuste semanal, não dieta de 7 dias.</p></div>
   </section>
@@ -350,7 +368,7 @@ footer{padding:24px 0 10px;color:var(--muted);font-size:13px;line-height:1.6}
         <text x="40" y="20" font-size="13" fill="currentColor">— Peso (kg) &nbsp; — Gordura % (invertido: cair é melhorar)</text>
       </svg>
     </div>
-    <div class="card"><h2>Alertas e próximos passos automáticos</h2><div id="alertsBox"></div><h3 style="margin-top:16px">Próximos passos</h3><ol id="nextSteps" style="line-height:1.9"></ol></div>
+    <div class="card"><h2>Alertas e próximos passos</h2><p class="small">Os mesmos alertas da aba Hoje, gerados dos seus check-ins, medições e treinos desta semana e comparados com a semana anterior.</p><div id="alertsBox"></div><h3 style="margin-top:20px">Próximos passos</h3><div id="nextSteps" class="stepList"></div></div>
     <div class="grid3">
       <div class="stat"><span>Adesão à proteína</span><b id="adhProtein">—</b></div>
       <div class="stat"><span>Treinos registrados</span><b id="adhTrain">—</b></div>
@@ -422,7 +440,7 @@ footer{padding:24px 0 10px;color:var(--muted);font-size:13px;line-height:1.6}
       <div id="metricsHistory"></div>
       <button type="button" class="btn secondary" style="margin-top:12px" onclick="go('metricas')">Ver histórico completo na aba Métricas</button>
     </div>
-    <div class="card"><h3>Usar no celular 📱</h3><p class="small">Esta página funciona em qualquer celular pelo navegador, sem instalar. No iPhone: Compartilhar → “Adicionar à Tela de Início”. No Android: menu ⋮ → “Adicionar à tela inicial”. Ela vira um ícone igual a um aplicativo. Seus dados ficam salvos na sua conta: é só entrar com o mesmo e-mail e senha, em qualquer aparelho, que o seu plano aparece do jeito que você deixou.</p></div>
+    <div class="card"><h3>Usar no celular 📱</h3><p class="small">Esta página funciona em qualquer celular pelo navegador, sem instalar. No iPhone: Compartilhar → “Adicionar à Tela de Início”. No Android: menu ⋮ → “Adicionar à tela inicial”. Ela vira um ícone igual a um aplicativo. Seus dados ficam salvos na sua conta: é só entrar com o mesmo e-mail e senha que eles voltam do mesmo jeito, em qualquer aparelho.</p></div>
   </section>
 
   <footer>Não substitui acompanhamento médico ou nutricional individual. Ajuste as cargas com um profissional de educação física.</footer>
@@ -899,39 +917,116 @@ function buildAlertsSteps(){
  var prot=n?Math.round(state.checkins.filter(function(c){return c.protein}).length/n*100):0;
  var trains=state.checkins.filter(function(c){return c.train==='1'}).length;
  var alerts=[],steps=[];
+ function addStep(t,tab,btn){for(var i=0;i<steps.length;i++){if(steps[i].t===t)return;} steps.push({t:t,tab:tab,btn:btn});}
  var todayKey=new Date().toLocaleDateString('pt-BR');
  var todayCheckins=state.checkins.filter(function(c){return c.date===todayKey});
  var todayCheckin=todayCheckins.length?todayCheckins[todayCheckins.length-1]:null;
  var info=(typeof getTodayInfo==='function'&&currentSplit&&currentSplit.length)?getTodayInfo():null;
- if(!state.proteinTarget){alerts.push({ok:false,t:'Perfil ainda sem metas calculadas — sem idade, altura, peso, sexo e nível de atividade não há meta de proteína nem de calorias para acompanhar.'});steps.push('Preencha o Perfil e toque em “Salvar e recalcular meu plano”.');}
+ var wk=null,prevWk=null;
+ try{wk=computeWeekly(0);prevWk=computeWeekly(-1);}catch(e){wk=null;prevWk=null;}
+ var dayNames={0:'domingo',1:'segunda',2:'terça',3:'quarta',4:'quinta',5:'sexta',6:'sábado'};
+ /* Perfil / metas */
+ if(!state.proteinTarget){alerts.push({kind:'bad',tag:'Perfil',t:'Perfil ainda sem metas calculadas — sem idade, altura, peso, sexo e nível de atividade não há meta de proteína ('+(state.proteinTarget?state.proteinTarget+' g':'2,2 g/kg')+') nem de calorias para acompanhar esta semana.'});addStep('Complete seu Perfil e toque em “Salvar e recalcular meu plano” — é ele que define sua meta de proteína e sua divisão de treinos.','perfil','Ir para Perfil →');}
+ /* Treino de hoje */
  if(info){
    if(info.isTrain){
-     if(todayCheckin&&todayCheckin.train==='1'){alerts.push({ok:true,t:'Treino de hoje ('+info.session.letter+' — '+info.session.focus+') já registrado no check-in. Boa!'});}
-     else{alerts.push({ok:false,t:'Hoje é dia do Treino '+info.session.letter+' ('+info.session.focus+') e ele ainda não aparece como feito no check-in de hoje.'});steps.push('Faça o Treino '+info.session.letter+' hoje — o balão no topo da aba Hoje abre os exercícios dele.');}
+     if(todayCheckin&&todayCheckin.train==='1'){alerts.push({kind:'ok',tag:'Treino de hoje',t:'Treino de hoje — '+info.session.letter+' ('+info.session.focus+') já marcado como feito no check-in. Boa!'});}
+     else{alerts.push({kind:'warn',tag:'Treino de hoje',t:'Hoje é dia do Treino '+info.session.letter+' ('+info.session.focus+') e ele ainda não aparece como feito no check-in de hoje.'});addStep('Faça o Treino '+info.session.letter+' hoje — '+info.session.focus+'. O balão no topo desta aba abre os exercícios na ordem certa.','treinos','Ir para Treinos →');}
    }else{
-     alerts.push({ok:true,t:'Hoje é dia de descanso na sua divisão — recuperação também conta: caminhada leve e passos do dia.'});
-     if(info.next)steps.push('Próximo treino: Treino '+info.next.letter+' ('+info.next.focus+') '+(info.nextIn===1?'amanhã':'em '+info.nextIn+' dias, '+dowShort[info.nextDow])+' — deixe tudo separado na véspera.');
+     alerts.push({kind:'ok',tag:'Treino de hoje',t:'Hoje é dia de descanso na sua divisão de '+info.days+'x — recuperação também conta: caminhada leve de 20–40 min e os passos do dia.'});
+     if(info.next)addStep('Prepare o próximo treino: Treino '+info.next.letter+' ('+info.next.focus+') '+(info.nextIn===1?'é amanhã':'em '+info.nextIn+' dias, '+dowShort[info.nextDow])+' — deixe roupa e garrafa separados na véspera.','treinos','Ver próximo treino →');
    }
  }
- if(!todayCheckin){steps.push('Faça o check-in de hoje aqui na aba Hoje — é ele que atualiza estes alertas.');}
- if(!n){alerts.push({ok:false,t:'Nenhum check-in ainda nesta sessão — sem check-in, os alertas de proteína, treino e refeições ficam sem base.'});}
- else{
-   if(prot<70){alerts.push({ok:false,t:'Proteína abaixo da meta em '+(100-prot)+'% dos dias registrados. No protocolo da Dra. Gabrielle, esse é o principal freio do ganho de músculo.'});steps.push('Reforce o lanche da tarde (tapioca com frango ou ovos) — é onde a proteína mais escapa.');}
-   else{alerts.push({ok:true,t:'Proteína em dia ('+prot+'% de adesão). Mantenha o ritmo.'});}
-   if(trains===0&&!(info&&info.isTrain)){alerts.push({ok:false,t:'Nenhum treino registrado nos check-ins. Remarque o treino perdido ainda esta semana, nem que seja uma versão curta de 30 min.'});steps.push('Abra a aba Treinos e faça o próximo treino da divisão, mesmo reduzido.');}
-   var avgMeals=state.checkins.reduce(function(a,c){return a+c.meals},0)/n;
-   var mealGoal=mealsPerDay();
-   if(avgMeals<mealGoal*0.8){alerts.push({ok:false,t:'Média de refeições baixa ('+avgMeals.toFixed(1)+'/'+mealGoal+'). Pular refeição quase sempre significa proteína perdida no dia.'});steps.push('Deixe o lanche da manhã pronto na véspera (iogurte + banana).');}
-   var last=state.checkins[state.checkins.length-1];
-   if(last&&last.energy&&last.energy<=2){alerts.push({ok:false,t:'Sua energia no último check-in foi baixa ('+last.energy+'/5). Antes de subir carga, priorize sono e a proteína do dia.'});steps.push('Hoje, priorize dormir bem e não pule o lanche da tarde.');}
+ if(!n||!wk||!wk.elapsed){
+   alerts.push({kind:'warn',tag:'Check-ins',t:'Ainda não há check-ins nesta semana — sem check-in, não dá para medir proteína, refeições nem treinos da semana. Faça o primeiro aqui em cima, na aba Hoje.'});
+   if(!todayCheckin)addStep('Faça o check-in de hoje aqui na aba Hoje (proteína, treino e refeições) — ele alimenta todos estes alertas e o Relatório.','hoje','Fazer check-in ↑');
+ }else{
+   /* Proteína na semana */
+   var protRatio=wk.elapsed?wk.protHit/wk.elapsed:0;
+   var protPct=Math.round(protRatio*100);
+   var missingProt=wk.elapsed-wk.protHit;
+   if(protRatio>=1){alerts.push({kind:'ok',tag:'Proteína na semana',t:'Proteína batida em todos os '+wk.elapsed+' dia(s) com check-in nesta semana'+(state.proteinTarget?' — meta de '+state.proteinTarget+' g/dia':'')+'. É esse ritmo que sustenta o músculo.'});}
+   else if(protRatio>=0.7){alerts.push({kind:'warn',tag:'Proteína na semana',t:'Proteína batida em '+wk.protHit+' de '+wk.elapsed+' dias nesta semana ('+protPct+'%). Faltou em '+missingProt+' dia(s) — perto da meta, mas ainda abaixo do ideal de todos os dias.'});addStep('Reforce a proteína no lanche da tarde hoje — tapioca com frango desfiado, cuscuz com ovos e queijo ou escondidinho pequeno de batata-doce com frango. É o lanche que mais salva a meta do dia.','refeicoes','Ir para Refeições →');}
+   else{alerts.push({kind:'bad',tag:'Proteína na semana',t:'Proteína abaixo da meta na semana: só '+wk.protHit+' de '+wk.elapsed+' dias com a proteína batida ('+protPct+'%)'+(state.proteinTarget?', meta de '+state.proteinTarget+' g/dia':'')+'. Esse é hoje o principal freio para ganhar e manter músculo.'});addStep('Reforce a proteína já na próxima refeição: escolha no cardápio uma opção de 30–50 g (PF, galinhada, moqueca ou escondidinho) e some o lanche da tarde proteico.','refeicoes','Ir para Refeições →');addStep('Confira no Relatório em quais dias a proteína escapou nesta semana para ajustar a rotina desses dias.','relatorio','Ver Relatório →');}
+   /* Treinos planejados não feitos */
+   var missed=wk.days.filter(function(x){return !x.future&&x.session&&!(x.ck&&x.ck.train==='1');});
+   var missedPast=missed.filter(function(x){return !x.isToday;});
+   if(wk.planned===0){alerts.push({kind:'info',tag:'Treinos da semana',t:'Nenhum treino planejado até aqui nesta semana na sua divisão atual — os dias de treino aparecem conforme a semana avança.'});}
+   else if(missedPast.length===0&&wk.trainDone>=wk.planned){alerts.push({kind:'ok',tag:'Treinos da semana',t:'Todos os treinos planejados até aqui foram feitos: '+wk.trainDone+' de '+wk.planned+'. Divisão cumprida.'});}
+   else if(missedPast.length>0){
+     var missTxt=missedPast.map(function(x){return 'Treino '+x.session.letter+' ('+dayNames[x.dow]+')';}).join(', ');
+     alerts.push({kind:missedPast.length>=2?'bad':'warn',tag:'Treinos da semana',t:'Treino(s) planejado(s) não feito(s) nesta semana: '+missTxt+'. Feito(s) '+wk.trainDone+' de '+wk.planned+' planejados até aqui. Treino perdido não some — ele pode ser recuperado ainda esta semana.'});
+     addStep('Recupere o treino perdido — comece pelo '+missedPast[0].session.letter+' ('+missedPast[0].session.focus+'). Se o tempo estiver curto, faça uma versão de 30 min com os 3 primeiros exercícios.','treinos','Recuperar treino →');
+   }else if(wk.planned>wk.trainDone){
+     alerts.push({kind:'info',tag:'Treinos da semana',t:'Treinos da semana em andamento: '+wk.trainDone+' de '+wk.planned+' planejados até aqui já feitos — o de hoje ainda está em aberto (veja o alerta do treino de hoje acima).'});
+   }
+   /* Refeições abaixo do ritmo */
+   if(wk.mealsPossible>0){
+     var mealRatio=wk.mealsMade/wk.mealsPossible;
+     var mealPct=Math.round(mealRatio*100);
+     var avgPerDay=(wk.mealsMade/Math.max(1,wk.elapsed)).toFixed(1).replace('.',',');
+     if(mealRatio>=0.9){alerts.push({kind:'ok',tag:'Refeições',t:'Refeições no ritmo: '+wk.mealsMade+' de '+wk.mealsPossible+' feitas nos dias com check-in ('+mealPct+'%, média de '+avgPerDay+' por dia).'});}
+     else if(mealRatio>=0.8){alerts.push({kind:'warn',tag:'Refeições',t:'Refeições um pouco abaixo do ritmo: '+wk.mealsMade+' de '+wk.mealsPossible+' ('+mealPct+'%, média de '+avgPerDay+' de '+mealsPerDay()+' por dia). Faltam '+(wk.mealsPossible-wk.mealsMade)+' refeição(ões) no acumulado da semana.'});addStep('Não pule o lanche: deixe o lanche da manhã pronto na véspera (iogurte com banana e aveia ou vitamina) e o da tarde já escolhido no cardápio.','refeicoes','Escolher lanches →');}
+     else{alerts.push({kind:'bad',tag:'Refeições',t:'Refeições abaixo do ritmo na semana: '+wk.mealsMade+' de '+wk.mealsPossible+' ('+mealPct+'%, média de '+avgPerDay+' de '+mealsPerDay()+' por dia). Pular refeição quase sempre vira proteína perdida no dia — são '+(wk.mealsPossible-wk.mealsMade)+' refeições faltando no acumulado.'});addStep('Monte hoje todas as '+mealsPerDay()+' refeições no cardápio — escolha uma opção em cada refeição, com atenção ao lanche da manhã e ao da tarde, que são os que mais escapam.','refeicoes','Montar o dia →');}
+   }
+   /* Energia */
+   var lastCk=state.checkins[state.checkins.length-1];
+   if(lastCk&&lastCk.energy&&lastCk.energy<=2){alerts.push({kind:'warn',tag:'Energia',t:'Energia baixa no último check-in ('+lastCk.energy+'/5, '+lastCk.date+'). Antes de subir carga, priorize sono, água e a proteína do dia.'});addStep('Hoje, segure a progressão de carga: mantenha os pesos, bata a proteína e priorize dormir bem — veja sua adesão no Relatório.','relatorio','Ver Relatório →');}
  }
- if(!state.metrics.length){alerts.push({ok:false,t:'Sem medição da balança registrada — pese-se e preencha as métricas no Perfil para liberar a evolução.'});steps.push('Registre peso, % de gordura e massa muscular no Perfil.');}
- if(!steps.length)steps.push('Tudo em dia: mantenha proteína, treino e check-in no mesmo ritmo esta semana.');
+ /* Comparação com a semana anterior */
+ if(wk&&prevWk){
+   if(prevWk.elapsed>0&&prevWk.adherence!==null&&wk.adherence!==null){
+     var diff=wk.adherence-prevWk.adherence;
+     var prevProt=prevWk.elapsed?Math.round(prevWk.protHit/prevWk.elapsed*100):0;
+     var curProt=wk.elapsed?Math.round(wk.protHit/wk.elapsed*100):0;
+     if(diff>5){alerts.push({kind:'ok',tag:'Semana anterior',t:'Você melhorou em relação à semana passada: adesão de '+wk.adherence+'% contra '+prevWk.adherence+'% (+'+diff+' p.p.). Proteína: '+curProt+'% agora contra '+prevProt+'% na semana passada • Treinos: '+wk.trainDone+'/'+wk.planned+' agora contra '+prevWk.trainDone+'/'+prevWk.planned+'.'});}
+     else if(diff<-5){alerts.push({kind:'warn',tag:'Semana anterior',t:'Semana atual abaixo da passada: adesão de '+wk.adherence+'% contra '+prevWk.adherence+'% ('+diff+' p.p.). Proteína: '+curProt+'% agora contra '+prevProt+'% • Treinos: '+wk.trainDone+'/'+wk.planned+' agora contra '+prevWk.trainDone+'/'+prevWk.planned+' • Refeições: '+wk.mealsMade+'/'+wk.mealsPossible+' agora contra '+prevWk.mealsMade+'/'+prevWk.mealsPossible+'. Vale abrir o Relatório e comparar o dia a dia das duas semanas.'});addStep('Abra o Relatório, volte uma semana com a seta “Anterior” e compare o dia a dia: identifique em qual dia a adesão caiu para corrigir nesta semana.','relatorio','Comparar semanas →');}
+     else{alerts.push({kind:'info',tag:'Semana anterior',t:'Ritmo parecido com a semana passada: adesão de '+wk.adherence+'% agora contra '+prevWk.adherence+'% na semana anterior. Proteína '+curProt+'% (antes '+prevProt+'%) e treinos '+wk.trainDone+'/'+wk.planned+' (antes '+prevWk.trainDone+'/'+prevWk.planned+'). Constância é o que faz o plano funcionar.'});}
+   }else if(wk.elapsed>0){
+     alerts.push({kind:'info',tag:'Semana anterior',t:'Semana passada ainda sem check-ins para comparar — esta é a sua primeira semana com registros. A comparação automática aparece a partir da próxima semana, no Relatório.'});
+   }
+ }
+ /* Medições */
+ try{sortMetrics();}catch(e){}
+ if(!state.metrics.length){alerts.push({kind:'warn',tag:'Medições',t:'Nenhuma medição da balança registrada — sem peso, gordura e músculo não dá para saber se a adesão está virando resultado no corpo.'});addStep('Registre sua medição na aba Métricas: peso, % de gordura e massa muscular esquelética da sua balança. Ela vira a base da sua evolução.','metricas','Ir para Métricas →');}
+ else if(metricSorted.length>=2){
+   var mLast=metricSorted[metricSorted.length-1],mPrev=metricSorted[metricSorted.length-2];
+   var dMuscle=(mNum(mLast.muscle)!==null&&mNum(mPrev.muscle)!==null)?Math.round((mNum(mLast.muscle)-mNum(mPrev.muscle))*100)/100:null;
+   var dFat=(mNum(mLast.fat)!==null&&mNum(mPrev.fat)!==null)?Math.round((mNum(mLast.fat)-mNum(mPrev.fat))*100)/100:null;
+   var dWeight=(mNum(mLast.weight)!==null&&mNum(mPrev.weight)!==null)?Math.round((mNum(mLast.weight)-mNum(mPrev.weight))*100)/100:null;
+   var parts=[];
+   if(dWeight!==null)parts.push('peso '+(dWeight>0?'+':'')+String(dWeight).replace('.',',')+' kg');
+   if(dFat!==null)parts.push('gordura '+(dFat>0?'+':'')+String(dFat).replace('.',',')+' p.p.');
+   if(dMuscle!==null)parts.push('músculo '+(dMuscle>0?'+':'')+String(dMuscle).replace('.',',')+' kg');
+   if(dMuscle!==null&&dMuscle<0&&(wk&&wk.elapsed&&wk.protHit<wk.elapsed)){alerts.push({kind:'bad',tag:'Medições',t:'Entre as duas últimas medições ('+mPrev.date+' → '+mLast.date+'), o músculo caiu ('+parts.join(' • ')+') no mesmo período em que a proteína ficou abaixo da meta em alguns dias. A ligação aparece no Relatório, em Evolução × adesão.'});addStep('Veja em Métricas a evolução completa entre as medições e, no Relatório, cruze com a adesão à proteína do período.','metricas','Ver evolução →');}
+   else if(parts.length){alerts.push({kind:(dMuscle!==null&&dMuscle>0)||(dFat!==null&&dFat<0)?'ok':'info',tag:'Medições',t:'Última medição em '+mLast.date+': '+parts.join(' • ')+' em relação a '+mPrev.date+'. Detalhes e gráficos na aba Métricas.'});}
+ }else if(metricSorted.length===1){alerts.push({kind:'info',tag:'Medições',t:'Primeira medição registrada em '+metricSorted[0].date+' — ela é sua linha de base. A comparação entre medições aparece quando a próxima entrar.'});addStep('Programe a próxima medição para daqui a 1–2 semanas, no mesmo horário e nas mesmas condições, e registre na aba Métricas.','metricas','Ir para Métricas →');}
+ if(!todayCheckin&&n){addStep('Feche o dia com o check-in de hoje aqui na aba Hoje — sem ele, o dia de hoje não entra nos alertas nem no Relatório.','hoje','Fazer check-in ↑');}
+ if(!steps.length){steps.push({t:'Tudo em dia: mantenha proteína, treinos e check-ins no mesmo ritmo. Confira sua evolução completa no Relatório.',tab:'relatorio',btn:'Ver Relatório →'});}
+ steps=steps.slice(0,5);
  return{alerts:alerts,steps:steps,prot:prot,trains:trains,n:n};
 }
 function renderAlertsInto(boxId,stepsId,data){
- var box=document.getElementById(boxId); if(box)box.innerHTML=data.alerts.map(function(a){return '<div class="alert '+(a.ok?'ok':'')+'">'+(a.ok?'✅ ':'⚠️ ')+a.t+'</div>'}).join('');
- var ol=document.getElementById(stepsId); if(ol)ol.innerHTML=data.steps.map(function(s){return '<li>'+s+'</li>'}).join('');
+ var box=document.getElementById(boxId);
+ if(box){
+   if(!data.alerts.length){box.innerHTML='<div class="alert info">Faça seu primeiro check-in para gerar os alertas da semana.</div>';}
+   else box.innerHTML=data.alerts.map(function(a){
+     var kind=a.kind||(a.ok?'ok':'warn');
+     var icon=kind==='ok'?'✅ ':kind==='info'?'ℹ️ ':kind==='bad'?'🔴 ':'⚠️ ';
+     var tag=a.tag?'<span class="alertTag">'+a.tag+'</span><br>':'';
+     return '<div class="alert '+kind+'">'+tag+icon+escHtml(a.t)+'</div>';
+   }).join('');
+ }
+ var wrap=document.getElementById(stepsId);
+ if(wrap){
+   wrap.innerHTML=data.steps.map(function(s,i){
+     var txt=typeof s==='string'?s:s.t;
+     var tab=typeof s==='string'?'relatorio':(s.tab||'relatorio');
+     var btn=typeof s==='string'?'Ver Relatório →':(s.btn||'Abrir →');
+     var onclick='go(\''+tab+'\')';
+     return '<div class="stepItem"><span class="stepNum">'+(i+1)+'</span><div class="stepBody"><p>'+escHtml(txt)+'</p></div><button type="button" class="stepBtn" onclick="'+onclick+'">'+escHtml(btn)+'</button></div>';
+   }).join('');
+ }
 }
 function updateReport(){
  var data=buildAlertsSteps();
@@ -1227,246 +1322,218 @@ renderMeals();buildSplit();drawTimer();updateReport();
 })();
 </script>
 <script>
-/* ===== Login e nuvem — Supabase (versão Vercel) =====
-   Sem login, o plano não aparece. Ao entrar, os dados vêm da tabela
-   public.user_data (user_id + data jsonb) e toda alteração do plano
-   — perfil, check-ins, medições, escolhas de refeições e progresso
-   dos exercícios — é salva de volta nessa tabela, com upsert por
-   user_id. A ponte entre o login e o plano são as duas funções
-   globais window.__planofitCollectData() e
-   window.__planofitApplyData(d), definidas neste bloco e ligadas às
-   funções reais de coleta e aplicação dos dados do plano. */
+/* ===== Login Supabase (versão Vercel) — plano só aparece depois de entrar =====
+   Dados do usuário na tabela public.user_data (user_id, data jsonb).
+   Coleta/aplicação usam as funções reais do plano:
+   window.__planofitCollectData / window.__planofitApplyData. */
 (function(){
  var SUPABASE_URL='https://gzvkfkdlogvrkcschxlq.supabase.co';
  var SUPABASE_KEY='sb_publishable_87i9GXvlB7DSn5eW8-21Hg_4r4KUria';
+ var PROFILE_IDS=['pName','pAge','pSex','pHeight','pWeight','pGoal','pActivity','pDays','pMealCount','pPlace','pLikes','pDislikes'];
  var gate=document.getElementById('authGate');
- var app=document.getElementById('appRoot');
+ var form=document.getElementById('authForm');
+ var emailEl=document.getElementById('authEmail');
+ var passEl=document.getElementById('authPassword');
  var msgEl=document.getElementById('authMsg');
- var loadEl=document.getElementById('authLoading');
- var syncEl=document.getElementById('syncNote');
- var emailLabel=document.getElementById('userEmailLabel');
- var sb=null, currentUser=null, cloudReady=false, applyingCloud=false, cloudTimer=null, enteredFor=null;
-
- /* ===== Ponte de dados do plano (login ↔ nuvem) =====
-    window.__planofitCollectData() reúne o plano atual para salvar e
-    window.__planofitApplyData(d) aplica os dados carregados. As duas
-    delegam às funções reais de coleta e aplicação registradas pelo
-    bloco de persistência do plano (collectData/applyData, que juntam
-    perfil, check-ins, medições, escolhas de refeições e progresso dos
-    exercícios). Se aquele bloco não as tiver registrado, valem as
-    versões de reserva abaixo, que leem e gravam direto nas variáveis
-    reais do plano (campos do Perfil, mealSel, state, exState) e
-    redesenham a tela com as funções reais de renderização. */
- var BRIDGE_PROFILE_IDS=['pName','pAge','pSex','pHeight','pWeight','pGoal','pActivity','pDays','pMealCount','pPlace','pLikes','pDislikes'];
- var bridgeCollect=(typeof window.__planofitCollectData==='function')?window.__planofitCollectData:null;
- var bridgeApply=(typeof window.__planofitApplyData==='function')?window.__planofitApplyData:null;
- function planCollectData(){
-   if(bridgeCollect)return bridgeCollect();
-   var profile={};
-   BRIDGE_PROFILE_IDS.forEach(function(id){var el=document.getElementById(id); profile[id]=el?el.value:'';});
-   return {v:1, profile:profile,
-     mealSel:(typeof mealSel!=='undefined'?mealSel.slice():[]),
-     checkins:(typeof state!=='undefined'?state.checkins:[]),
-     metrics:(typeof state!=='undefined'?state.metrics:[]),
-     proteinTarget:(typeof state!=='undefined'?state.proteinTarget:0),
-     kcal:(typeof state!=='undefined'?state.kcal:0),
-     exState:(typeof exState!=='undefined'?exState:{}),
-     savedAt:new Date().toISOString()};
+ var btnIn=document.getElementById('btnSignIn');
+ var btnUp=document.getElementById('btnSignUp');
+ var btnOut=document.getElementById('btnSignOut');
+ var statusEl=document.getElementById('cloudStatus');
+ var emailShown=document.getElementById('sessionEmail');
+ var EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+ var EYE_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></svg>';
+ /* Botão de olho: mostra / esconde a senha digitada */
+ var toggle=document.getElementById('togglePass');
+ if(toggle&&passEl){
+   toggle.addEventListener('click',function(){
+     var show=passEl.type==='password';
+     passEl.type=show?'text':'password';
+     toggle.innerHTML=show?EYE_OFF:EYE;
+     toggle.setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');
+     toggle.setAttribute('aria-pressed',show?'true':'false');
+     passEl.focus();
+   });
  }
- function planApplyData(d){
-   if(bridgeApply){bridgeApply(d);return;}
-   if(!d||typeof d!=='object')return;
-   var wasApplying=applyingCloud; applyingCloud=true;
-   try{
-     if(d.profile)BRIDGE_PROFILE_IDS.forEach(function(id){var el=document.getElementById(id); if(el&&d.profile[id]!=null)el.value=d.profile[id];});
-     if(Array.isArray(d.mealSel)&&typeof mealSel!=='undefined'){mealSel.length=0; d.mealSel.forEach(function(v){mealSel.push(v);});}
-     if(typeof state!=='undefined'){
-       if(Array.isArray(d.checkins))state.checkins=d.checkins;
-       if(Array.isArray(d.metrics))state.metrics=d.metrics;
-       if(d.proteinTarget)state.proteinTarget=d.proteinTarget;
-       if(d.kcal)state.kcal=d.kcal;
-     }
-     if(d.exState&&typeof exState!=='undefined'){Object.keys(exState).forEach(function(k){delete exState[k];}); Object.keys(d.exState).forEach(function(k){exState[k]=d.exState[k];});}
-     if(typeof renderMeals==='function')renderMeals();
-     if(typeof buildSplit==='function')buildSplit();
-     if(typeof applyMealCount==='function')applyMealCount();
-     var w=document.getElementById('pWeight').value, h=document.getElementById('pHeight').value, a=document.getElementById('pAge').value;
-     if(w&&h&&a&&typeof recalc==='function'){
-       recalc();
-       var smEl=document.getElementById('saveMsg'); if(smEl)smEl.textContent='';
-     }else if(typeof state!=='undefined'&&state.proteinTarget){
-       var sp=document.getElementById('statProtein'); if(sp)sp.textContent=state.proteinTarget+' g';
-       var sk=document.getElementById('statKcal'); if(sk&&state.kcal)sk.textContent=Number(state.kcal).toLocaleString('pt-BR');
-       if(typeof renderProteinPills==='function')renderProteinPills();
-     }
-     if(typeof renderCheckins==='function')renderCheckins();
-     if(typeof renderMetrics==='function')renderMetrics();
-     if(typeof renderMetricas==='function')renderMetricas();
-     if(typeof updatePersonal==='function')updatePersonal();
-     if(typeof updateReport==='function')updateReport();
-   }catch(e){}
-   applyingCloud=wasApplying;
- }
- window.__planofitCollectData=planCollectData;
- window.__planofitApplyData=planApplyData;
-
- function setMsg(text,kind){
+ function setMsg(text,type){
    if(!msgEl)return;
    msgEl.textContent=text||'';
-   msgEl.className='authMsg'+(text?' show':'')+(kind?' '+kind:'');
+   msgEl.className='authMsg '+(type||'error');
+   msgEl.style.display=text?'block':'none';
  }
- function setBusy(b){
-   var l=document.getElementById('btnLogin'),s=document.getElementById('btnSignup');
-   if(l)l.disabled=b; if(s)s.disabled=b;
- }
- function showGate(){
-   if(gate)gate.style.display='flex';
-   if(app)app.style.display='none';
-   if(loadEl)loadEl.style.display='none';
- }
- function showApp(){
-   if(gate)gate.style.display='none';
-   if(app)app.style.display='block';
- }
- function translateError(e){
-   var m=(e&&e.message)?e.message:String(e||'');
-   if(/invalid login credentials/i.test(m))return 'E-mail ou senha incorretos. Confira os dados e tente de novo — ou toque em “Criar conta” se ainda não tem cadastro.';
-   if(/already registered|already exists|user already/i.test(m))return 'Já existe uma conta com este e-mail. Toque em “Entrar” e use sua senha.';
-   if(/password should be at least/i.test(m))return 'A senha precisa ter pelo menos 6 caracteres.';
-   if(/email not confirmed/i.test(m))return 'Confirme seu e-mail antes de entrar: abra a caixa de entrada do e-mail cadastrado e toque no link de confirmação que o Supabase enviou.';
-   if(/invalid email/i.test(m))return 'E-mail inválido — confira o endereço digitado.';
-   if(/rate limit|too many/i.test(m))return 'Muitas tentativas em pouco tempo. Aguarde um minutinho e tente de novo.';
-   if(/failed to fetch|network/i.test(m))return 'Sem conexão com o servidor de login. Confira sua internet e tente de novo.';
+ function setStatus(text){ if(statusEl)statusEl.textContent=text; }
+ function friendly(err){
+   var m=(err&&err.message)||'';
+   if(/Invalid login credentials/i.test(m))return 'E-mail ou senha incorretos. Confira os dados e tente de novo.';
+   if(/Email not confirmed/i.test(m))return 'Seu e-mail ainda não foi confirmado. Abra o e-mail de confirmação, clique no link e depois toque em Entrar.';
+   if(/User already registered/i.test(m))return 'Este e-mail já tem conta. Toque em Entrar com a sua senha.';
+   if(/Password should be at least/i.test(m))return 'A senha precisa ter pelo menos 6 caracteres.';
+   if(/Unable to validate email|invalid format|Invalid email/i.test(m))return 'Digite um e-mail válido para continuar.';
+   if(/rate limit|too many|over.*request/i.test(m))return 'Muitas tentativas em pouco tempo. Aguarde um minutinho e tente de novo.';
+   if(/Failed to fetch|NetworkError|network/i.test(m))return 'Sem conexão no momento. Verifique sua internet e tente de novo.';
    return m||'Algo deu errado. Tente de novo.';
  }
- function collect(){ return (typeof window.__planofitCollectData==='function')?window.__planofitCollectData():null; }
- function apply(d){ if(typeof window.__planofitApplyData==='function')window.__planofitApplyData(d); }
-
- function saveCloud(){
-   if(!sb||!currentUser||!cloudReady||applyingCloud)return;
-   var data=collect();
-   if(!data){ if(syncEl)syncEl.textContent='• não consegui reunir seus dados para salvar — recarregue a página'; return; }
-   if(syncEl)syncEl.textContent='• salvando…';
-   sb.from('user_data').upsert({user_id:currentUser.id,data:data},{onConflict:'user_id'}).then(function(res){
-     if(syncEl)syncEl.textContent=res.error?'• erro ao salvar — confira sua conexão':'• salvo na sua conta ✓';
-   });
+ function setBusy(busy,label){
+   [btnIn,btnUp].forEach(function(b){ if(b)b.disabled=busy; });
+   if(btnIn)btnIn.textContent=busy?(label||'Aguarde…'):'Entrar';
+   if(btnUp)btnUp.textContent='Criar conta';
  }
- function scheduleCloudSave(){
-   if(!currentUser||!cloudReady||applyingCloud)return;
+ var sb=null,currentUser=null,cloudReady=false,loadingUid=null,suppressCloud=false,cloudTimer=null;
+ function showGate(){
+   currentUser=null;cloudReady=false;loadingUid=null;
+   document.body.classList.add('auth-locked');
+   if(gate)gate.style.display='';
+ }
+ function showApp(){
+   document.body.classList.remove('auth-locked');
+   if(gate)gate.style.display='none';
+   if(emailShown&&currentUser)emailShown.textContent=currentUser.email||'';
+ }
+ /* ---------- Salvamento na conta ---------- */
+ function saveCloudNow(){
+   if(!sb||!currentUser||suppressCloud||typeof window.__planofitCollectData!=='function')return;
+   var uid=currentUser.id;
+   var data;
+   try{ data=window.__planofitCollectData(); }catch(e){ return; }
+   setStatus('salvando na sua conta…');
+   sb.from('user_data').upsert({user_id:uid,data:data},{onConflict:'user_id'}).then(function(res){
+     if(!res.error){ setStatus('salvo na sua conta ✓'); return; }
+     /* Sem constraint única em user_id, o upsert falha: grava na mão. */
+     sb.from('user_data').select('user_id').eq('user_id',uid).maybeSingle().then(function(sel){
+       var op=(sel.data&&!sel.error)
+         ? sb.from('user_data').update({data:data}).eq('user_id',uid)
+         : sb.from('user_data').insert({user_id:uid,data:data});
+       op.then(function(r2){ setStatus(r2.error?'erro ao salvar — confira sua conexão':'salvo na sua conta ✓'); });
+     });
+   },function(){ setStatus('erro ao salvar — confira sua conexão'); });
+ }
+ function scheduleCloud(){
+   if(suppressCloud||!currentUser||!cloudReady)return;
    if(cloudTimer)clearTimeout(cloudTimer);
-   cloudTimer=setTimeout(saveCloud,700);
+   cloudTimer=setTimeout(saveCloudNow,600);
  }
- window.__planofitCloudSave=scheduleCloudSave;
-
- function loadCloud(user){
-   cloudReady=false;
-   sb.from('user_data').select('data').eq('user_id',user.id).maybeSingle().then(function(res){
-     if(res.error){
-       if(syncEl)syncEl.textContent='• não foi possível carregar seus dados salvos';
-       cloudReady=true;
-       return;
-     }
-     if(res.data&&res.data.data){
-       applyingCloud=true;
-       try{ apply(res.data.data); }catch(e){}
-       applyingCloud=false;
-       if(syncEl)syncEl.textContent='• dados carregados da sua conta ✓';
-     }else{
-       if(syncEl)syncEl.textContent='• conta nova — seu plano será salvo aqui';
-     }
-     cloudReady=true;
-     /* Conta sem linha ainda: grava o estado atual como primeira versão. */
-     if(!res.data){ saveCloud(); }
-   });
- }
- function enterApp(user){
-   if(!user)return;
-   if(enteredFor===user.id){ showApp(); return; }
-   enteredFor=user.id;
-   currentUser=user;
-   if(emailLabel)emailLabel.textContent=user.email||'';
-   setMsg('');
-   showApp();
-   loadCloud(user);
- }
-
- window.handleLogin=function(){
-   if(!sb){setMsg('O serviço de login ainda não carregou. Recarregue a página e tente de novo.','err');return;}
-   var email=(document.getElementById('authEmail').value||'').trim();
-   var pass=document.getElementById('authPassword').value||'';
-   if(!email||!pass){setMsg('Preencha seu e-mail e sua senha para entrar.','err');return;}
-   setBusy(true); setMsg('Entrando…');
-   sb.auth.signInWithPassword({email:email,password:pass}).then(function(res){
-     setBusy(false);
-     if(res.error){ setMsg(translateError(res.error),'err'); return; }
-     if(res.data&&res.data.user){ setMsg(''); enterApp(res.data.user); }
-   });
- };
- window.handleSignup=function(){
-   if(!sb){setMsg('O serviço de login ainda não carregou. Recarregue a página e tente de novo.','err');return;}
-   var email=(document.getElementById('authEmail').value||'').trim();
-   var pass=document.getElementById('authPassword').value||'';
-   if(!email||!pass){setMsg('Preencha um e-mail e crie uma senha para cadastrar sua conta.','err');return;}
-   if(pass.length<6){setMsg('A senha precisa ter pelo menos 6 caracteres.','err');return;}
-   setBusy(true); setMsg('Criando sua conta…');
-   sb.auth.signUp({email:email,password:pass}).then(function(res){
-     setBusy(false);
-     if(res.error){ setMsg(translateError(res.error),'err'); return; }
-     if(res.data&&res.data.session&&res.data.user){
-       setMsg('Conta criada e login feito. Bem-vinda(o) ao seu plano!','ok');
-       enterApp(res.data.user);
-     }else if(res.data&&res.data.user){
-       /* Sem sessão após o cadastro = o Supabase exige confirmação de e-mail. */
-       setMsg('Conta criada! Agora confirme seu e-mail antes de entrar: abra a caixa de entrada de '+email+', toque no link de confirmação que o Supabase enviou e depois volte aqui e toque em “Entrar”.','ok');
-     }else{
-       setMsg('Conta criada! Se o login não abrir sozinho, confirme seu e-mail na caixa de entrada e depois toque em “Entrar”.','ok');
-     }
-   });
- };
- window.handleLogout=function(){
-   function done(){
-     try{ localStorage.removeItem('planofit-web-v1'); }catch(e){}
-     location.reload();
-   }
-   if(sb&&currentUser){ sb.auth.signOut().then(done,done); }
-   else done();
- };
-
- var form=document.getElementById('authForm');
- if(form)form.addEventListener('submit',function(ev){ ev.preventDefault(); window.handleLogin(); });
-
- if(!window.supabase||!window.supabase.createClient){
-   if(loadEl)loadEl.style.display='none';
-   setMsg('Não foi possível carregar o serviço de login (Supabase). Confira sua conexão e recarregue a página.','err');
-   return;
- }
- sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
- sb.auth.getSession().then(function(res){
-   var session=res.data&&res.data.session;
-   if(session&&session.user){ enterApp(session.user); }
-   else{ showGate(); }
- }).catch(function(){ showGate(); });
- sb.auth.onAuthStateChange(function(event,session){
-   if(session&&session.user){ enterApp(session.user); }
-   else if(event==='SIGNED_OUT'){ currentUser=null; cloudReady=false; enteredFor=null; showGate(); }
- });
-
- /* Salvar na nuvem sempre que algo do plano mudar */
+ window.__planofitCloudSave=scheduleCloud;
+ /* Liga o salvamento às mudanças reais do plano */
  ['recalc','saveCheckin','pickMeal','changeSet','saveMetric','deleteMetric'].forEach(function(name){
    if(typeof window[name]==='function'){
      var orig=window[name];
-     window[name]=function(){ var r=orig.apply(this,arguments); scheduleCloudSave(); return r; };
+     window[name]=function(){ var r=orig.apply(this,arguments); scheduleCloud(); return r; };
    }
  });
- var PROFILE_IDS=['pName','pAge','pSex','pHeight','pWeight','pGoal','pActivity','pDays','pMealCount','pPlace','pLikes','pDislikes'];
  document.addEventListener('change',function(e){
    var id=e.target&&e.target.id?e.target.id:'';
-   if(PROFILE_IDS.indexOf(id)>-1||id.indexOf('w-')===0)scheduleCloudSave();
+   if(PROFILE_IDS.indexOf(id)>-1||id.indexOf('w-')===0)scheduleCloud();
  });
  document.addEventListener('input',function(e){
    var id=e.target&&e.target.id?e.target.id:'';
-   if(id==='pLikes'||id==='pDislikes'||id==='pName')scheduleCloudSave();
+   if(id==='pLikes'||id==='pDislikes'||id==='pName')scheduleCloud();
+ });
+ document.addEventListener('visibilitychange',function(){
+   if(document.visibilityState==='hidden'&&currentUser&&cloudReady)saveCloudNow();
+ });
+ /* ---------- Carregamento da conta ---------- */
+ function loadCloud(user){
+   if(loadingUid===user.id)return;
+   loadingUid=user.id;
+   setStatus('carregando seus dados da conta…');
+   sb.from('user_data').select('data').eq('user_id',user.id).maybeSingle().then(function(res){
+     if(res.error){ setStatus('não foi possível carregar seus dados salvos'); cloudReady=true; return; }
+     if(res.data&&res.data.data&&typeof window.__planofitApplyData==='function'){
+       suppressCloud=true;
+       try{ window.__planofitApplyData(res.data.data); }catch(e){}
+       suppressCloud=false;
+       setStatus('dados carregados da sua conta ✓');
+     }else{
+       /* Conta nova, sem dados ainda: grava o estado atual como ponto de partida. */
+       cloudReady=true;
+       saveCloudNow();
+       setStatus('conta pronta — tudo que você fizer fica salvo nela ✓');
+       return;
+     }
+     cloudReady=true;
+   },function(){ setStatus('não foi possível carregar seus dados salvos'); cloudReady=true; });
+ }
+ function handleSession(session){
+   if(session&&session.user){
+     var same=currentUser&&currentUser.id===session.user.id;
+     currentUser=session.user;
+     showApp();
+     if(!same)loadCloud(session.user);
+   }else{
+     showGate();
+   }
+ }
+ /* ---------- Entrar / criar conta / sair ---------- */
+ function readFields(){
+   var email=(emailEl.value||'').trim();
+   var password=passEl.value||'';
+   if(!email||!password){ setMsg('Preencha seu e-mail e sua senha para continuar.','error'); return null; }
+   return {email:email,password:password};
+ }
+ function doSignIn(){
+   if(!sb)return;
+   var f=readFields(); if(!f)return;
+   setMsg(''); setBusy(true,'Entrando…');
+   sb.auth.signInWithPassword(f).then(function(res){
+     setBusy(false);
+     if(res.error){ setMsg(friendly(res.error),'error'); return; }
+     setMsg('');
+     if(res.data&&res.data.session)handleSession(res.data.session);
+   },function(err){ setBusy(false); setMsg(friendly(err),'error'); });
+ }
+ function doSignUp(){
+   if(!sb)return;
+   var f=readFields(); if(!f)return;
+   setMsg(''); setBusy(true,'Criando conta…');
+   sb.auth.signUp(f).then(function(res){
+     setBusy(false);
+     if(res.error){ setMsg(friendly(res.error),'error'); return; }
+     var user=res.data&&res.data.user;
+     if(user&&user.identities&&user.identities.length===0){
+       setMsg('Este e-mail já tem conta. Toque em Entrar com a sua senha — ou, se você acabou de criar a conta, confirme o e-mail antes de entrar.','error');
+       return;
+     }
+     if(res.data&&res.data.session){ handleSession(res.data.session); return; }
+     /* Sem sessão de volta = Supabase pede confirmação de e-mail. */
+     setMsg('Conta criada! Enviamos um e-mail de confirmação para '+f.email+'. Abra o e-mail, clique no link de confirmação e depois volte aqui e toque em Entrar com o mesmo e-mail e senha.','ok');
+   },function(err){ setBusy(false); setMsg(friendly(err),'error'); });
+ }
+ if(form)form.addEventListener('submit',function(e){ e.preventDefault(); doSignIn(); });
+ if(btnUp)btnUp.addEventListener('click',function(){ doSignUp(); });
+ if(btnOut)btnOut.addEventListener('click',function(){
+   if(!sb)return;
+   btnOut.disabled=true;
+   sb.auth.signOut().then(function(){
+     btnOut.disabled=false;
+     if(passEl)passEl.value='';
+     showGate();
+     setMsg('Você saiu da sua conta. Entre de novo para ver seu plano.','ok');
+   },function(){ btnOut.disabled=false; showGate(); });
+ });
+ /* Erro vindo no link de confirmação (ex.: link expirado) */
+ try{
+   if(window.location.hash&&window.location.hash.indexOf('error')>-1){
+     var hp=new URLSearchParams(window.location.hash.slice(1));
+     var ed=hp.get('error_description');
+     if(ed)setMsg('O link do e-mail não funcionou: '+ed.replace(/\+/g,' ')+'. Tente entrar com seu e-mail e senha — se a conta ainda não foi confirmada, crie a conta de novo para receber um link novo.','error');
+   }
+ }catch(e){}
+ /* ---------- Início ---------- */
+ if(!window.supabase||typeof window.supabase.createClient!=='function'){
+   setMsg('Não foi possível carregar o login agora. Verifique sua conexão e recarregue a página.','error');
+   return;
+ }
+ try{
+   sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ }catch(e){
+   setMsg('Não foi possível iniciar o login agora. Recarregue a página e tente de novo.','error');
+   return;
+ }
+ sb.auth.getSession().then(function(res){
+   handleSession(res.data?res.data.session:null);
+ },function(){ showGate(); });
+ sb.auth.onAuthStateChange(function(event,session){
+   if(event==='SIGNED_OUT'){ showGate(); return; }
+   handleSession(session);
  });
 })();
 </script>
