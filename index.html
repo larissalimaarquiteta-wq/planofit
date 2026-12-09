@@ -135,41 +135,41 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 footer{padding:24px 0 10px;color:var(--muted);font-size:13px;line-height:1.6}
 @media(max-width:900px){.exGrid{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.heroText h1{font-size:34px}.heroImg{min-height:260px}.heroImg::before{background:linear-gradient(to bottom,rgba(var(--greenRgb),1) 0%,rgba(var(--greenRgb),.55) 16%,rgba(var(--greenRgb),0) 48%)}.heroImg img{object-position:50% 50%}.stats{grid-template-columns:1fr 1fr}.grid2,.grid3,.shop{grid-template-columns:1fr}.meal{grid-template-columns:1fr}nav.tabs{border-radius:18px}nav.tabs button{flex:1 1 30%}.wswitch{flex-direction:column}.wswitch button{flex:none}.exGrid{grid-template-columns:1fr}.exImg{height:200px;max-width:150px}.exImgWrap{padding:14px 14px 10px}.weekGrid{grid-template-columns:repeat(2,1fr)}}
-.authWrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.authCard{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;max-width:420px;width:100%}
-.authCard h1{font-size:30px}
-.authCard .btn{width:100%;margin-top:10px}
-.authMsg{font-size:14px;line-height:1.55;margin-top:14px;min-height:20px}
-.authMsg.err{color:var(--red);font-weight:700}
-.authMsg.ok{color:var(--green2);font-weight:700}
-.userBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 16px;margin-bottom:14px}
-.userBar .uEmail{font-weight:800;font-size:14px}
-.userBar .uStatus{font-size:13px;color:var(--muted);font-weight:700}
-.userBar .uStatus.ok{color:var(--green2)}
-.userBar .uStatus.err{color:var(--red)}
-.userBar .btn{margin-left:auto;min-height:40px;padding:8px 16px}
+.authWrap{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:20px}
+.authCard{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;width:100%;max-width:420px}
+.authCard h1{font-size:32px;margin:8px 0 6px}
+.authCard .authSub{color:var(--muted);line-height:1.6;font-size:14px;margin:0 0 18px}
+.authActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.authActions .btn{flex:1 1 160px}
+.authMsg{font-size:14px;line-height:1.6;margin-top:14px;min-height:22px}
+.authMsg.err{color:var(--red)}
+.authMsg.ok{color:var(--green2)}
+.userBar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 16px;margin-bottom:14px}
+.userBar span{font-size:13px;color:var(--muted);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70vw}
+.userBar span b{color:var(--ink)}
 </style>
 </head>
 <body>
-<div class="authWrap" id="authGate">
+<div class="authWrap" id="authScreen">
   <div class="authCard">
     <span class="pill">PlanoFit</span>
-    <h1 style="margin-top:12px">Entre na sua conta</h1>
-    <p class="small">Use seu e-mail e senha para abrir o seu plano. Seu perfil, check-ins, medições, escolhas de refeições e progresso dos exercícios ficam salvos na sua conta e voltam a cada entrada, em qualquer aparelho.</p>
-    <form id="authForm" autocomplete="on">
-      <div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" required autocomplete="email" placeholder="voce@email.com"></div>
-      <div class="field"><label for="authPassword">Senha</label><input id="authPassword" type="password" required autocomplete="current-password" placeholder="Sua senha"></div>
-      <button type="submit" class="btn green" id="authLoginBtn">Entrar</button>
-      <button type="button" class="btn secondary" id="authSignupBtn">Criar conta</button>
+    <h1>Entre na sua conta</h1>
+    <p class="authSub">Use seu e-mail e senha para ver seu plano. Seu perfil, check-ins, medições, escolhas de refeições e progresso dos exercícios ficam salvos na sua conta.</p>
+    <form id="authForm" novalidate>
+      <div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email" placeholder="voce@exemplo.com" required></div>
+      <div class="field"><label for="authPassword">Senha</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Sua senha" required></div>
+      <div class="authActions">
+        <button type="submit" class="btn green" id="btnLogin">Entrar</button>
+        <button type="button" class="btn secondary" id="btnSignup">Criar conta</button>
+      </div>
+      <p class="authMsg" id="authMsg" role="status" aria-live="polite">Verificando sua conta…</p>
     </form>
-    <p class="authMsg" id="authMsg" role="status" aria-live="polite"></p>
   </div>
 </div>
 <div class="wrap" id="appRoot" style="display:none">
-  <div class="userBar" id="userBar">
-    <span class="uEmail" id="userEmail"></span>
-    <span class="uStatus" id="saveStatus"></span>
-    <button type="button" class="btn secondary" id="logoutBtn">Sair</button>
+  <div class="userBar">
+    <span>Logado como <b id="userEmailLabel"></b></span>
+    <button type="button" class="btn secondary" id="btnLogout" style="min-height:40px;padding:8px 16px">Sair</button>
   </div>
   <div class="hero">
     <div class="heroText">
@@ -369,7 +369,7 @@ footer{padding:24px 0 10px;color:var(--muted);font-size:13px;line-height:1.6}
     </div>
     <div class="card">
       <h2>Histórico de medições</h2>
-      <p class="small">Todas as medições registradas, da mais recente para a mais antiga — incluindo as que você lançou pelas métricas do Perfil.</p>
+      <p class="small">Todas as medições registradas, da mais recente para a mais antiga.</p>
       <div id="metricHistory"></div>
     </div>
   </section>
@@ -401,25 +401,17 @@ footer{padding:24px 0 10px;color:var(--muted);font-size:13px;line-height:1.6}
         <div class="field"><label>Onde você treina?</label><select id="pPlace" onchange="buildSplit()"><option value="" selected>Selecione</option><option value="academia">Academia — equipamentos completos</option><option value="casa">Em casa — halteres e peso do corpo</option><option value="ambos">Dos dois jeitos — academia e em casa</option></select><p class="small">Quem treina em casa usa a versão dos treinos com halteres e peso do corpo: a aba Treinos troca as máquinas pelas adaptações.</p></div>
       </div>
       <div class="card" style="background:var(--surface2);margin:14px 0 0"><h3>Como funciona o nível de atividade?</h3><p class="small"><strong>Não é a mesma coisa que dias de treino.</strong><br><br>• <strong>Nível de atividade</strong> = quanto você se mexe no dia inteiro (trabalho, passos, rotina). Ele define suas calorias.<br>• <strong>Dias de treino</strong> = quantas vezes por semana você faz musculação. Ele define a divisão dos treinos: 2 dias = A/B • 3 dias = A/B/C • 4 dias = A/B/C/D • 5 dias = A/B/C/D/E • 6 dias = A/B/C duas vezes.<br><br>Exemplo: quem trabalha sentada e treina 4x é “levemente a moderadamente ativa”, mesmo treinando bastante.</p></div>
-      <h3 style="margin-top:18px">3 • Gostos, restrições e métricas da balança</h3>
+      <h3 style="margin-top:18px">3 • Gostos e restrições</h3>
       <div class="grid2" style="margin-top:12px">
         <div class="field"><label>Alimentos que você AMA (a dieta usa mais)</label><textarea id="pLikes" rows="3" placeholder="Ex.: cuscuz com ovo, frango, banana, café com leite"></textarea></div>
         <div class="field"><label>Alimentos que você NÃO gosta / não come</label><textarea id="pDislikes" rows="3" placeholder="Ex.: fígado, peixe cru, coentro"></textarea></div>
-      </div>
-      <div class="grid3">
-        <div class="field"><label>% gordura corporal</label><input id="mFat" type="number" step="0.1" placeholder="Da sua balança"></div>
-        <div class="field"><label>Massa muscular esquelética (kg)</label><input id="mMuscle" type="number" step="0.1" placeholder="Da sua balança"></div>
-        <div class="field"><label>Gordura visceral</label><input id="mVisceral" type="number" step="0.1" placeholder="Da sua balança"></div>
-        <div class="field"><label>Água corporal (%)</label><input id="mWater" type="number" step="0.1" placeholder="Da sua balança"></div>
-        <div class="field"><label>Proteína corporal (%)</label><input id="mProtein" type="number" step="0.1" placeholder="Da sua balança"></div>
-        <div class="field"><label>Cintura (cm) — opcional</label><input id="mWaist" type="number" step="0.1" placeholder="Opcional"></div>
       </div>
       <button class="btn green" onclick="recalc()">Salvar e recalcular meu plano</button>
       <p id="saveMsg" class="small"></p>
       <div id="metricsHistory"></div>
       <button type="button" class="btn secondary" style="margin-top:12px" onclick="go('metricas')">Ver histórico completo na aba Métricas</button>
     </div>
-    <div class="card"><h3>Usar no celular 📱</h3><p class="small">Esta página funciona em qualquer celular pelo navegador, sem instalar. No iPhone: Compartilhar → “Adicionar à Tela de Início”. No Android: menu ⋮ → “Adicionar à tela inicial”. Ela vira um ícone igual a um aplicativo. Seus dados ficam salvos na sua conta: é só entrar com o mesmo e-mail e senha em qualquer aparelho que o seu plano aparece do jeito que você deixou.</p></div>
+    <div class="card"><h3>Usar no celular 📱</h3><p class="small">Esta página funciona em qualquer celular pelo navegador, sem instalar. No iPhone: Compartilhar → “Adicionar à Tela de Início”. No Android: menu ⋮ → “Adicionar à tela inicial”. Ela vira um ícone igual a um aplicativo. Seus dados ficam salvos neste aparelho, neste navegador: é só abrir a página de novo que o seu plano aparece do jeito que você deixou.</p></div>
   </section>
 
   <footer>Não substitui acompanhamento médico ou nutricional individual. Ajuste as cargas com um profissional de educação física.</footer>
@@ -519,19 +511,6 @@ function recalc(){
  renderProteinPills();
  document.getElementById('statTrain').textContent=document.getElementById('pDays').value?document.getElementById('pDays').value+'x':'—';
  renderMeals(); updatePersonal(); updateReport(); buildSplit();
- var fat=document.getElementById('mFat').value, mus=document.getElementById('mMuscle').value;
- if(fat||mus){
-   var entry={date:new Date().toLocaleDateString('pt-BR'),ts:new Date().setHours(12,0,0,0),weight:w};
-   entry.imc=Math.round(w/Math.pow(h/100,2)*10)/10;
-   if(fat)entry.fat=parseFloat(fat);
-   if(mus)entry.muscle=parseFloat(mus);
-   var vis=document.getElementById('mVisceral').value, wat=document.getElementById('mWater').value, pro=document.getElementById('mProtein').value, wai=document.getElementById('mWaist').value;
-   if(vis)entry.visceral=parseFloat(vis);
-   if(wat)entry.water=parseFloat(wat);
-   if(pro)entry.protein=parseFloat(pro);
-   if(wai)entry.waist=parseFloat(wai);
-   state.metrics.push(entry); renderMetrics();
- }
  document.getElementById('saveMsg').textContent='Plano recalculado: '+state.proteinTarget+' g de proteína/dia e ~'+fmt(kcal)+' kcal. Cardápio e Relatório atualizados.';
 }
 function mealsPerDay(){var v=parseInt(document.getElementById('pMealCount').value);return (v>=3&&v<=6)?v:5}
@@ -1123,7 +1102,7 @@ renderMeals();buildSplit();drawTimer();updateReport();
 (function(){
  var STORAGE_KEY='planofit-web-v1';
  var suppressSave=false, saveTimer=null;
- var PROFILE_IDS=['pName','pAge','pSex','pHeight','pWeight','pGoal','pActivity','pDays','pMealCount','pPlace','pLikes','pDislikes','mFat','mMuscle','mVisceral','mWater','mProtein','mWaist'];
+ var PROFILE_IDS=['pName','pAge','pSex','pHeight','pWeight','pGoal','pActivity','pDays','pMealCount','pPlace','pLikes','pDislikes'];
  function collectData(){
    var profile={};
    PROFILE_IDS.forEach(function(id){var el=document.getElementById(id); profile[id]=el?el.value:'';});
@@ -1145,12 +1124,9 @@ renderMeals();buildSplit();drawTimer();updateReport();
      if(typeof renderMeals==='function')renderMeals();
      if(typeof buildSplit==='function')buildSplit();
      if(typeof applyMealCount==='function')applyMealCount();
-     var fatEl=document.getElementById('mFat'), musEl=document.getElementById('mMuscle');
      var w=document.getElementById('pWeight').value, h=document.getElementById('pHeight').value, a=document.getElementById('pAge').value;
-     if(w&&h&&a&&fatEl&&musEl&&typeof recalc==='function'){
-       var sf=fatEl.value, sm=musEl.value; fatEl.value=''; musEl.value='';
+     if(w&&h&&a&&typeof recalc==='function'){
        recalc();
-       fatEl.value=sf; musEl.value=sm;
        var smEl=document.getElementById('saveMsg'); if(smEl)smEl.textContent='';
      }else if(typeof state!=='undefined'&&state.proteinTarget){
        var sp=document.getElementById('statProtein'); if(sp)sp.textContent=state.proteinTarget+' g';
@@ -1167,7 +1143,6 @@ renderMeals();buildSplit();drawTimer();updateReport();
  function saveData(){
    if(suppressSave)return;
    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData())); }catch(e){}
-   if(window.__planofitCloudSave){try{ window.__planofitCloudSave(collectData()); }catch(e){}}
  }
  function scheduleSave(){ if(suppressSave)return; if(saveTimer)clearTimeout(saveTimer); saveTimer=setTimeout(saveData,300); }
  window.__planofitScheduleSave=scheduleSave;
@@ -1203,74 +1178,144 @@ renderMeals();buildSplit();drawTimer();updateReport();
 (function(){
  var SUPABASE_URL='https://gzvkfkdlogvrkcschxlq.supabase.co';
  var SUPABASE_KEY='sb_publishable_87i9GXvlB7DSn5eW8-21Hg_4r4KUria';
- var gate=document.getElementById('authGate');
- var app=document.getElementById('appRoot');
- var msg=document.getElementById('authMsg');
+ var authScreen=document.getElementById('authScreen');
+ var appRoot=document.getElementById('appRoot');
+ var authMsg=document.getElementById('authMsg');
  var emailEl=document.getElementById('authEmail');
  var passEl=document.getElementById('authPassword');
- var statusEl=document.getElementById('saveStatus');
- var userEmailEl=document.getElementById('userEmail');
- var client=null,currentUser=null,cloudTimer=null,cloudReady=false;
- function setMsg(t,cls){if(!msg)return;msg.textContent=t;msg.className='authMsg'+(cls?' '+cls:'');}
- function setStatus(t,cls){if(!statusEl)return;statusEl.textContent=t;statusEl.className='uStatus'+(cls?' '+cls:'');}
- function showApp(){gate.style.display='none';app.style.display='';}
- function showGate(){app.style.display='none';gate.style.display='';}
- if(!window.supabase||!window.supabase.createClient){setMsg('Não foi possível carregar o sistema de login. Verifique sua conexão e recarregue a página.','err');return;}
- client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
- window.__planofitCloudSave=function(data){
-   if(!client||!currentUser||!cloudReady)return;
-   if(cloudTimer)clearTimeout(cloudTimer);
-   setStatus('Salvando…','');
-   cloudTimer=setTimeout(function(){
-     client.from('user_data').upsert({user_id:currentUser.id,data:data},{onConflict:'user_id'}).then(function(res){
-       if(res.error)setStatus('Erro ao salvar — tente de novo','err');
-       else setStatus('Salvo na sua conta ✓','ok');
-     });
-   },700);
- };
- function loadCloud(){
-   if(!currentUser)return;
-   setStatus('Carregando seus dados…','');
-   client.from('user_data').select('data').eq('user_id',currentUser.id).maybeSingle().then(function(res){
-     if(res.error){setStatus('Erro ao carregar — tente sair e entrar de novo','err');cloudReady=true;showApp();return;}
-     if(res.data&&res.data.data&&window.__planofitApplyData){window.__planofitApplyData(res.data.data);setStatus('Salvo na sua conta ✓','ok');}
-     else{setStatus('Conta nova — preencha seu perfil para começar','');cloudReady=true;if(window.__planofitCollectData)window.__planofitCloudSave(window.__planofitCollectData());}
-     cloudReady=true;showApp();
-   });
+ var btnLogin=document.getElementById('btnLogin');
+ var btnSignup=document.getElementById('btnSignup');
+ var btnLogout=document.getElementById('btnLogout');
+ var userEmailLabel=document.getElementById('userEmailLabel');
+ var sb=null, currentUser=null, loadedFor=null, loadingData=false, suppressSupaSave=false, supaTimer=null, busy=false;
+ function setMsg(txt,kind){ if(!authMsg)return; authMsg.textContent=txt||''; authMsg.className='authMsg'+(kind?' '+kind:''); }
+ function setBusy(v){ busy=v; if(btnLogin)btnLogin.disabled=v; if(btnSignup)btnSignup.disabled=v; }
+ if(!window.supabase||!window.supabase.createClient){
+   setMsg('Não foi possível carregar a conexão de login. Verifique sua internet e recarregue a página.','err');
+   if(btnLogin)btnLogin.disabled=true; if(btnSignup)btnSignup.disabled=true;
+   return;
  }
- function enter(user){currentUser=user;cloudReady=false;if(userEmailEl)userEmailEl.textContent=user.email||'';loadCloud();}
- document.getElementById('authForm').addEventListener('submit',function(ev){
-   ev.preventDefault();
-   var email=emailEl.value.trim(),pass=passEl.value;
-   if(!email||!pass){setMsg('Preencha e-mail e senha para entrar.','err');return;}
-   setMsg('Entrando…','');
-   client.auth.signInWithPassword({email:email,password:pass}).then(function(res){
-     if(res.error){setMsg('Não deu para entrar: verifique o e-mail e a senha e tente de novo.','err');return;}
-     setMsg('','');
-   });
+ try{ sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY); }catch(e){
+   setMsg('Não foi possível iniciar o login. Recarregue a página e tente de novo.','err');
+   return;
+ }
+ function showAuth(msg,kind){
+   currentUser=null; loadedFor=null;
+   if(appRoot)appRoot.style.display='none';
+   if(authScreen)authScreen.style.display='';
+   if(msg!==undefined)setMsg(msg,kind);
+ }
+ function showApp(user){
+   if(userEmailLabel)userEmailLabel.textContent=user.email||'';
+   if(authScreen)authScreen.style.display='none';
+   if(appRoot)appRoot.style.display='';
+ }
+ function collect(){ return (typeof window.__planofitCollectData==='function')?window.__planofitCollectData():null; }
+ function saveToSupabase(){
+   if(!sb||!currentUser||suppressSupaSave||loadingData)return;
+   var data=collect(); if(!data)return;
+   var uid=currentUser.id;
+   sb.from('user_data').upsert({user_id:uid,data:data},{onConflict:'user_id'}).then(function(res){
+     if(res&&res.error){ /* mantém os dados no aparelho; tenta de novo na próxima alteração */ }
+   },function(){});
+ }
+ function scheduleSupabaseSave(){
+   if(!currentUser||suppressSupaSave)return;
+   if(supaTimer)clearTimeout(supaTimer);
+   supaTimer=setTimeout(saveToSupabase,700);
+ }
+ window.__planofitScheduleSupabaseSave=scheduleSupabaseSave;
+ function loadUserData(user){
+   if(!sb||!user||loadedFor===user.id||loadingData)return;
+   loadingData=true; loadedFor=user.id;
+   sb.from('user_data').select('data').eq('user_id',user.id).maybeSingle().then(function(res){
+     loadingData=false;
+     if(res&&res.error){ showApp(user); return; }
+     var rowData=res&&res.data?res.data.data:null;
+     if(rowData&&typeof window.__planofitApplyData==='function'){
+       suppressSupaSave=true;
+       try{ window.__planofitApplyData(rowData); }catch(e){}
+       setTimeout(function(){ suppressSupaSave=false; },400);
+     }
+     showApp(user);
+   },function(){ loadingData=false; showApp(user); });
+ }
+ function handleSession(session){
+   if(session&&session.user){ currentUser=session.user; loadUserData(session.user); showApp(session.user); }
+   else{ showAuth(''); }
+ }
+ /* Salvar no Supabase sempre que algo do plano mudar */
+ ['recalc','saveCheckin','pickMeal','changeSet','saveMetric','deleteMetric'].forEach(function(name){
+   if(typeof window[name]==='function'){
+     var orig=window[name];
+     window[name]=function(){ var r=orig.apply(this,arguments); scheduleSupabaseSave(); return r; };
+   }
  });
- document.getElementById('authSignupBtn').addEventListener('click',function(){
-   var email=emailEl.value.trim(),pass=passEl.value;
-   if(!email||!pass){setMsg('Preencha e-mail e senha para criar sua conta.','err');return;}
-   if(pass.length<6){setMsg('A senha precisa ter pelo menos 6 caracteres.','err');return;}
-   setMsg('Criando sua conta…','');
-   client.auth.signUp({email:email,password:pass}).then(function(res){
-     if(res.error){setMsg('Não deu para criar a conta: '+res.error.message,'err');return;}
-     if(res.data&&res.data.session){setMsg('Conta criada! Entrando…','ok');}
-     else{setMsg('Conta criada! Agora confirme seu e-mail: enviamos um link de confirmação para '+email+'. Depois de confirmar, volte aqui e toque em Entrar.','ok');}
-   });
+ var PROFILE_IDS=['pName','pAge','pSex','pHeight','pWeight','pGoal','pActivity','pDays','pMealCount','pPlace','pLikes','pDislikes'];
+ document.addEventListener('change',function(e){
+   var id=e.target&&e.target.id?e.target.id:'';
+   if(PROFILE_IDS.indexOf(id)>-1||id.indexOf('w-')===0)scheduleSupabaseSave();
  });
- document.getElementById('logoutBtn').addEventListener('click',function(){
-   cloudReady=false;
-   client.auth.signOut().then(function(){currentUser=null;showGate();setMsg('Você saiu da conta. Até logo!','ok');});
+ document.addEventListener('input',function(e){
+   var id=e.target&&e.target.id?e.target.id:'';
+   if(id==='pLikes'||id==='pDislikes'||id==='pName')scheduleSupabaseSave();
  });
- client.auth.onAuthStateChange(function(event,session){
-   if(session&&session.user){if(!currentUser||currentUser.id!==session.user.id)enter(session.user);}
-   else if(event==='SIGNED_OUT'){currentUser=null;showGate();}
+ function credentials(){
+   var email=(emailEl.value||'').trim(), pass=passEl.value||'';
+   if(!email){ setMsg('Digite seu e-mail para continuar.','err'); return null; }
+   if(!pass){ setMsg('Digite sua senha para continuar.','err'); return null; }
+   if(pass.length<6){ setMsg('A senha precisa ter pelo menos 6 caracteres.','err'); return null; }
+   return {email:email,password:pass};
+ }
+ function friendlyError(err){
+   var m=(err&&err.message)?err.message:'Algo deu errado. Tente de novo.';
+   if(/invalid login credentials/i.test(m))return 'E-mail ou senha incorretos. Confira os dados e tente de novo.';
+   if(/email not confirmed/i.test(m))return 'Seu e-mail ainda não foi confirmado. Confirme pelo link enviado para o seu e-mail antes de entrar.';
+   if(/user already registered/i.test(m))return 'Este e-mail já tem uma conta. Toque em “Entrar” para acessar.';
+   if(/already.*regist|already exists/i.test(m))return 'Este e-mail já tem uma conta. Toque em “Entrar” para acessar.';
+   return m;
+ }
+ var form=document.getElementById('authForm');
+ if(form)form.addEventListener('submit',function(ev){
+   ev.preventDefault(); if(busy)return;
+   var c=credentials(); if(!c)return;
+   setBusy(true); setMsg('Entrando…');
+   sb.auth.signInWithPassword(c).then(function(res){
+     setBusy(false);
+     if(res.error){ setMsg(friendlyError(res.error),'err'); return; }
+     if(res.data&&res.data.session){ currentUser=res.data.session.user; setMsg('',''); loadUserData(currentUser); showApp(currentUser); }
+     else setMsg('Não foi possível entrar agora. Tente de novo.','err');
+   },function(err){ setBusy(false); setMsg(friendlyError(err),'err'); });
  });
- client.auth.getSession().then(function(res){
-   var session=res.data&&res.data.session;
-   if(session&&session.user)enter(session.user);else showGate();
+ if(btnSignup)btnSignup.addEventListener('click',function(){
+   if(busy)return;
+   var c=credentials(); if(!c)return;
+   setBusy(true); setMsg('Criando sua conta…');
+   sb.auth.signUp(c).then(function(res){
+     setBusy(false);
+     if(res.error){ setMsg(friendlyError(res.error),'err'); return; }
+     var user=res.data&&res.data.user, session=res.data&&res.data.session;
+     if(session&&user){ currentUser=user; loadUserData(user); showApp(user); return; }
+     if(user){
+       setMsg('Conta criada! Confirme seu e-mail antes de entrar: enviamos um link de confirmação para '+c.email+'. Depois de confirmar, volte aqui e toque em “Entrar”.','ok');
+       return;
+     }
+     setMsg('Conta criada! Confirme seu e-mail antes de entrar: verifique sua caixa de entrada e toque no link de confirmação.','ok');
+   },function(err){ setBusy(false); setMsg(friendlyError(err),'err'); });
+ });
+ if(btnLogout)btnLogout.addEventListener('click',function(){
+   if(supaTimer){ clearTimeout(supaTimer); saveToSupabase(); }
+   var done=function(){ showAuth('Você saiu da sua conta. Entre de novo para ver seu plano.'); if(passEl)passEl.value=''; };
+   if(sb)sb.auth.signOut().then(done,done); else done();
+ });
+ sb.auth.getSession().then(function(res){
+   var session=res&&res.data?res.data.session:null;
+   if(session&&session.user){ currentUser=session.user; showApp(session.user); loadUserData(session.user); setMsg(''); }
+   else showAuth('');
+ },function(){ showAuth(''); });
+ sb.auth.onAuthStateChange(function(event,session){
+   if(session&&session.user){ if(!currentUser||currentUser.id!==session.user.id){ currentUser=session.user; loadedFor=null; loadUserData(session.user); } showApp(session.user); }
+   else if(event==='SIGNED_OUT'){ showAuth(''); }
  });
 })();
 </script>
