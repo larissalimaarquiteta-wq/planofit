@@ -1243,9 +1243,43 @@ renderMeals();buildSplit();drawTimer();updateReport();
 </script>
 <script>
 (function(){
- var STORAGE_KEY='planofit-web-v1';
+ /* Chave local SEMPRE com dono: 'planofit-web-v1:<dono>'.
+    A chave antiga, sem dono ('planofit-web-v1'), misturava os dados de quem
+    usava o mesmo navegador e foi aposentada.
+    - Na versão COM login (Vercel, identificada pela tela de login
+      #authGate), a chave antiga é APAGADA na abertura sem o conteúdo ser
+      lido nem aplicado: nenhum dado guardado no navegador entra antes da
+      autenticação, a página abre sempre no plano vazio e quem define o
+      dono é o login — o user_id da conta, com os dados vindos da nuvem.
+    - Na versão SEM login, o dono é o perfil deste aparelho ('local') e
+      os dados que já existiam na chave antiga são migrados para a chave
+      com dono, sem perder nada. */
+ var STORAGE_KEY_BASE='planofit-web-v1';
+ var ownerId=null;
  var suppressSave=false, saveTimer=null;
  var PROFILE_IDS=['pName','pAge','pSex','pHeight','pWeight','pGoal','pActivity','pDays','pMealCount','pPlace','pLikes','pDislikes'];
+ /* Valores com que o formulário abre (plano vazio), capturados antes de
+    qualquer dado ser aplicado — usados para limpar a tela na troca de conta. */
+ var DEFAULT_PROFILE={};
+ PROFILE_IDS.forEach(function(id){var el=document.getElementById(id); DEFAULT_PROFILE[id]=el?el.value:'';});
+ function storageKey(){ return ownerId?STORAGE_KEY_BASE+':'+ownerId:null; }
+ /* A tela de login (#authGate) só existe na versão com login (Vercel).
+    É a presença dela — nunca o conteúdo do navegador — que decide o
+    comportamento da abertura. */
+ var HAS_AUTH_GATE=!!document.getElementById('authGate');
+ if(HAS_AUTH_GATE){
+   /* Com login: a chave antiga, sem dono, é apagada SEM o conteúdo ser
+      lido. Nada é migrado e nada é aplicado antes da autenticação. */
+   try{ localStorage.removeItem(STORAGE_KEY_BASE); }catch(e){}
+ }else{
+   /* Sem login: migra os dados que já existiam na chave antiga para a
+      chave com dono deste aparelho, sem perder nada. */
+   try{
+     var legacyRaw=localStorage.getItem(STORAGE_KEY_BASE);
+     if(legacyRaw&&!localStorage.getItem(STORAGE_KEY_BASE+':local'))localStorage.setItem(STORAGE_KEY_BASE+':local',legacyRaw);
+     localStorage.removeItem(STORAGE_KEY_BASE);
+   }catch(e){}
+ }
  function collectData(){
    var profile={};
    PROFILE_IDS.forEach(function(id){var el=document.getElementById(id); profile[id]=el?el.value:'';});
@@ -1283,23 +1317,77 @@ renderMeals();buildSplit();drawTimer();updateReport();
    }catch(e){}
    suppressSave=false;
  }
+ /* Volta a tela e o estado para o plano vazio (conta nova ou saída de conta),
+    sem disparar salvamento. */
+ function resetData(){
+   suppressSave=true;
+   try{
+     PROFILE_IDS.forEach(function(id){var el=document.getElementById(id); if(el)el.value=(DEFAULT_PROFILE[id]!=null?DEFAULT_PROFILE[id]:'');});
+     if(typeof mealSel!=='undefined'){mealSel.length=0; [0,0,0,0,0,0].forEach(function(v){mealSel.push(v);});}
+     if(typeof state!=='undefined'){state.checkins=[];state.metrics=[];state.proteinTarget=0;state.kcal=0;}
+     if(typeof exState!=='undefined'){Object.keys(exState).forEach(function(k){delete exState[k];});}
+     var sp=document.getElementById('statProtein'); if(sp)sp.textContent='—';
+     var sk=document.getElementById('statKcal'); if(sk)sk.textContent='—';
+     var mh=document.getElementById('metricsHistory'); if(mh)mh.innerHTML='';
+     var sm=document.getElementById('saveMsg'); if(sm)sm.textContent='';
+     if(typeof renderMeals==='function')renderMeals();
+     if(typeof buildSplit==='function')buildSplit();
+     if(typeof applyMealCount==='function')applyMealCount();
+     if(typeof renderCheckins==='function')renderCheckins();
+     if(typeof renderMetrics==='function')renderMetrics();
+     if(typeof updatePersonal==='function')updatePersonal();
+     if(typeof updateReport==='function')updateReport();
+   }catch(e){}
+   suppressSave=false;
+ }
  function saveData(){
    if(suppressSave)return;
-   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData())); }catch(e){}
+   var key=storageKey();
+   if(!key)return;
+   try{ localStorage.setItem(key, JSON.stringify(collectData())); }catch(e){}
  }
  function scheduleSave(){ if(suppressSave)return; if(saveTimer)clearTimeout(saveTimer); saveTimer=setTimeout(saveData,300); }
  window.__planofitScheduleSave=scheduleSave;
  window.__planofitCollectData=collectData;
  window.__planofitApplyData=applyData;
- function loadData(){
+ window.__planofitResetData=resetData;
+ /* Define de quem é a cópia local. Trocar o dono limpa a tela para o plano
+    vazio ANTES de qualquer dado da nova conta ser aplicado, e a chave do
+    usuário anterior sai do navegador. */
+ window.__planofitSetOwner=function(uid){
+   /* Na versão com login, o perfil do aparelho ('local') nunca é dono:
+      sem autenticação não há dono, e sem dono nada é lido nem salvo. */
+   if(HAS_AUTH_GATE&&uid==='local')uid=null;
+   if(ownerId&&ownerId!==uid){ try{ localStorage.removeItem(STORAGE_KEY_BASE+':'+ownerId); }catch(e){} }
+   ownerId=uid||null;
+   resetData();
+ };
+ /* Cópia local do PRÓPRIO usuário, usada só se a nuvem falhar ao carregar.
+    Nunca roda antes do login nem com a chave de outra pessoa. */
+ window.__planofitLoadLocal=function(){
+   var key=storageKey();
+   if(!key)return false;
    try{
-     var raw=localStorage.getItem(STORAGE_KEY);
-     if(!raw)return;
+     var raw=localStorage.getItem(key);
+     if(!raw)return false;
      var d=JSON.parse(raw);
-     if(d)applyData(d);
-   }catch(e){}
+     if(!d)return false;
+     applyData(d);
+     return true;
+   }catch(e){ return false; }
+ };
+ if(HAS_AUTH_GATE){
+   /* Com login (Vercel): NADA é carregado na abertura — a página começa
+      sempre no plano vazio. Quem manda é o script de autenticação: só
+      depois do login ele define o dono (o user_id da conta) e carrega os
+      dados da nuvem (user_data); a cópia local, quando existir, é a
+      escopada por esse user_id. */
+ }else{
+   /* Sem login nesta versão: o dono é o perfil local deste aparelho, e os
+      dados dele (já migrados da chave antiga) são aplicados na abertura. */
+   window.__planofitSetOwner('local');
+   window.__planofitLoadLocal();
  }
- loadData();
  /* Salvar automaticamente sempre que algo do plano mudar */
  ['recalc','saveCheckin','pickMeal','changeSet','saveMetric','deleteMetric'].forEach(function(name){
    if(typeof window[name]==='function'){
@@ -1325,7 +1413,12 @@ renderMeals();buildSplit();drawTimer();updateReport();
 /* ===== Login Supabase (versão Vercel) — plano só aparece depois de entrar =====
    Dados do usuário na tabela public.user_data (user_id, data jsonb).
    Coleta/aplicação usam as funções reais do plano:
-   window.__planofitCollectData / window.__planofitApplyData. */
+   window.__planofitCollectData / window.__planofitApplyData.
+   Isolamento entre contas: nada é lido do navegador antes do login; a cópia
+   local é escopada por usuário ('planofit-web-v1:<user_id>'); conta sem
+   linha em user_data começa do plano vazio e NÃO grava o estado da tela —
+   a linha só nasce quando a pessoa preenche/salva algo; ao sair ou trocar
+   de conta, a tela volta ao plano vazio e a chave local anterior é apagada. */
 (function(){
  var SUPABASE_URL='https://gzvkfkdlogvrkcschxlq.supabase.co';
  var SUPABASE_KEY='sb_publishable_87i9GXvlB7DSn5eW8-21Hg_4r4KUria';
@@ -1377,7 +1470,17 @@ renderMeals();buildSplit();drawTimer();updateReport();
    if(btnIn)btnIn.textContent=busy?(label||'Aguarde…'):'Entrar';
    if(btnUp)btnUp.textContent='Criar conta';
  }
- var sb=null,currentUser=null,cloudReady=false,loadingUid=null,suppressCloud=false,cloudTimer=null;
+ var sb=null,currentUser=null,cloudReady=false,loadingUid=null,suppressCloud=false,cloudTimer=null,dirty=false;
+ /* Saiu ou trocou de conta: cancela salvamentos pendentes, tira o dono da
+    cópia local (o que apaga a chave local do usuário anterior) e volta a
+    tela para o plano vazio. Nada da conta anterior fica na tela nem no
+    navegador. Os dados dela continuam salvos na nuvem, na conta dela. */
+ function clearLocalSession(){
+   if(cloudTimer){ clearTimeout(cloudTimer); cloudTimer=null; }
+   dirty=false; suppressCloud=false;
+   if(typeof window.__planofitSetOwner==='function')window.__planofitSetOwner(null);
+   else if(typeof window.__planofitResetData==='function')window.__planofitResetData();
+ }
  function showGate(){
    currentUser=null;cloudReady=false;loadingUid=null;
    document.body.classList.add('auth-locked');
@@ -1390,10 +1493,11 @@ renderMeals();buildSplit();drawTimer();updateReport();
  }
  /* ---------- Salvamento na conta ---------- */
  function saveCloudNow(){
-   if(!sb||!currentUser||suppressCloud||typeof window.__planofitCollectData!=='function')return;
+   if(!sb||!currentUser||!cloudReady||suppressCloud||typeof window.__planofitCollectData!=='function')return;
    var uid=currentUser.id;
    var data;
    try{ data=window.__planofitCollectData(); }catch(e){ return; }
+   dirty=false;
    setStatus('salvando na sua conta…');
    sb.from('user_data').upsert({user_id:uid,data:data},{onConflict:'user_id'}).then(function(res){
      if(!res.error){ setStatus('salvo na sua conta ✓'); return; }
@@ -1408,6 +1512,7 @@ renderMeals();buildSplit();drawTimer();updateReport();
  }
  function scheduleCloud(){
    if(suppressCloud||!currentUser||!cloudReady)return;
+   dirty=true;
    if(cloudTimer)clearTimeout(cloudTimer);
    cloudTimer=setTimeout(saveCloudNow,600);
  }
@@ -1428,37 +1533,62 @@ renderMeals();buildSplit();drawTimer();updateReport();
    if(id==='pLikes'||id==='pDislikes'||id==='pName')scheduleCloud();
  });
  document.addEventListener('visibilitychange',function(){
-   if(document.visibilityState==='hidden'&&currentUser&&cloudReady)saveCloudNow();
+   if(document.visibilityState==='hidden'&&currentUser&&cloudReady&&dirty)saveCloudNow();
  });
  /* ---------- Carregamento da conta ---------- */
  function loadCloud(user){
    if(loadingUid===user.id)return;
    loadingUid=user.id;
+   cloudReady=false; dirty=false;
    setStatus('carregando seus dados da conta…');
    sb.from('user_data').select('data').eq('user_id',user.id).maybeSingle().then(function(res){
-     if(res.error){ setStatus('não foi possível carregar seus dados salvos'); cloudReady=true; return; }
+     if(!currentUser||currentUser.id!==user.id)return; /* a sessão trocou no meio do caminho */
+     if(res.error){
+       /* A nuvem falhou: usa só a cópia local DESTA conta, se existir, e não
+          salva nada por cima até a nuvem voltar. */
+       var hadLocal=(typeof window.__planofitLoadLocal==='function')&&window.__planofitLoadLocal();
+       setStatus(hadLocal?'sem conexão com a nuvem — mostrando a cópia deste aparelho':'não foi possível carregar seus dados salvos');
+       cloudReady=true;
+       return;
+     }
      if(res.data&&res.data.data&&typeof window.__planofitApplyData==='function'){
        suppressCloud=true;
        try{ window.__planofitApplyData(res.data.data); }catch(e){}
        suppressCloud=false;
+       /* Atualiza a cópia local desta conta com o que veio da nuvem. */
+       if(typeof window.__planofitScheduleSave==='function')window.__planofitScheduleSave();
        setStatus('dados carregados da sua conta ✓');
      }else{
-       /* Conta nova, sem dados ainda: grava o estado atual como ponto de partida. */
-       cloudReady=true;
-       saveCloudNow();
+       /* Conta nova, sem nenhuma linha em user_data: a tela fica no plano
+          vazio que o reset já deixou. NADA é gravado agora — a linha só é
+          criada quando a pessoa preencher ou salvar alguma coisa. */
        setStatus('conta pronta — tudo que você fizer fica salvo nela ✓');
-       return;
      }
      cloudReady=true;
-   },function(){ setStatus('não foi possível carregar seus dados salvos'); cloudReady=true; });
+   },function(){
+     if(!currentUser||currentUser.id!==user.id)return;
+     var hadLocal=(typeof window.__planofitLoadLocal==='function')&&window.__planofitLoadLocal();
+     setStatus(hadLocal?'sem conexão com a nuvem — mostrando a cópia deste aparelho':'não foi possível carregar seus dados salvos');
+     cloudReady=true;
+   });
  }
  function handleSession(session){
    if(session&&session.user){
      var same=currentUser&&currentUser.id===session.user.id;
-     currentUser=session.user;
-     showApp();
-     if(!same)loadCloud(session.user);
+     if(!same){
+       /* Conta nova nesta tela: define o dono da cópia local (o que limpa a
+          tela e apaga a chave local de quem estava antes) e só depois
+          carrega os dados desta conta. */
+       if(typeof window.__planofitSetOwner==='function')window.__planofitSetOwner(session.user.id);
+       currentUser=session.user;
+       showApp();
+       loadCloud(session.user);
+     }else{
+       currentUser=session.user;
+       showApp();
+     }
    }else{
+     clearLocalSession();
      showGate();
    }
  }
@@ -1505,9 +1635,10 @@ renderMeals();buildSplit();drawTimer();updateReport();
    sb.auth.signOut().then(function(){
      btnOut.disabled=false;
      if(passEl)passEl.value='';
+     clearLocalSession();
      showGate();
      setMsg('Você saiu da sua conta. Entre de novo para ver seu plano.','ok');
-   },function(){ btnOut.disabled=false; showGate(); });
+   },function(){ btnOut.disabled=false; clearLocalSession(); showGate(); });
  });
  /* Erro vindo no link de confirmação (ex.: link expirado) */
  try{
@@ -1532,7 +1663,7 @@ renderMeals();buildSplit();drawTimer();updateReport();
    handleSession(res.data?res.data.session:null);
  },function(){ showGate(); });
  sb.auth.onAuthStateChange(function(event,session){
-   if(event==='SIGNED_OUT'){ showGate(); return; }
+   if(event==='SIGNED_OUT'){ clearLocalSession(); showGate(); return; }
    handleSession(session);
  });
 })();
