@@ -152,66 +152,60 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 footer{padding:24px 0 10px;color:var(--muted);font-size:13px;line-height:1.6}
 @media(max-width:900px){.exGrid{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.heroText h1{font-size:34px}.heroImg{min-height:260px}.heroImg::before{background:linear-gradient(to bottom,rgba(var(--greenRgb),1) 0%,rgba(var(--greenRgb),.55) 16%,rgba(var(--greenRgb),0) 48%)}.heroImg img{object-position:50% 50%}.stats{grid-template-columns:1fr 1fr}.grid2,.grid3,.shop{grid-template-columns:1fr}.meal{grid-template-columns:1fr}nav.tabs{border-radius:18px}nav.tabs button{flex:1 1 30%}.wswitch{flex-direction:column}.wswitch button{flex:none}.exGrid{grid-template-columns:1fr}.exImg{height:200px;max-width:150px}.exImgWrap{padding:14px 14px 10px}.weekGrid{grid-template-columns:repeat(2,1fr)}}
-.authGate{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:22px 16px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.authCard{width:100%;max-width:430px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px 24px;box-shadow:0 18px 50px rgba(20,35,26,.14)}
-.authCard h1{font-size:34px;letter-spacing:-.02em;margin:12px 0 8px}
-.authCard .authSub{color:var(--muted);line-height:1.6;font-size:14px;margin:0 0 20px}
-.authCard .field{margin-bottom:14px}
-.pwdWrap{position:relative}
-.pwdWrap input{padding-right:52px}
-.eyeBtn{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:44px;height:44px;min-height:44px;border:0;border-radius:50%;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;padding:0}
-.eyeBtn:hover{background:var(--surface2);color:var(--ink)}
-.eyeBtn:focus-visible{outline:2px solid var(--green2);outline-offset:2px}
-.eyeBtn svg{width:22px;height:22px;display:block}
-.authActions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
-.authActions .btn{width:100%;text-align:center}
-.authMsg{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin-top:14px;display:none}
-.authMsg.show{display:block}
+#authScreen{min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:32px 16px}
+.authCard{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;max-width:430px;width:100%}
+.authCard h1{font-size:30px;margin:16px 0 8px}
+.authSub{color:var(--muted);line-height:1.6;font-size:14px;margin:0 0 18px}
+.pwWrap{position:relative}
+.pwWrap input{padding-right:52px}
+.eyeBtn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;min-height:40px;border:0;background:transparent;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);padding:0}
+.eyeBtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eyeBtn .icoOff{display:none}
+.eyeBtn.show .icoOff{display:block}
+.eyeBtn.show .icoOn{display:none}
+.authBtn{width:100%;margin-top:10px;padding:14px 18px}
+.authMsg{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin:12px 0 2px}
 .authMsg.err{background:#fdecea;color:#7a1f16;border:1px solid #f3c1bb}
 .authMsg.ok{background:#e6f7ec;color:#14532d;border:1px solid #bfe8cc}
 .authMsg.info{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
 @media(prefers-color-scheme:dark){.authMsg.err{background:#3a1d1a;color:#f5c6c0;border-color:#5c2e28}.authMsg.ok{background:#17301f;color:#b9f0c9;border-color:#2c5a3a}}
-.authFoot{font-size:13px;color:var(--muted);line-height:1.6;margin:16px 0 0;text-align:center}
-.userBar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 16px;margin-bottom:14px}
-.userBar .uEmail{font-size:13px;font-weight:700;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62vw}
-.userBar .btn{flex-shrink:0}
+.forgotLink{display:block;margin:12px auto 0;background:none;border:0;color:var(--green2);font-weight:700;text-decoration:underline;min-height:36px;padding:6px 10px}
+.accountBar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:14px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<div class="authGate" id="authGate">
+<div id="authScreen">
   <div class="authCard">
     <span class="pill">Plano Fit</span>
     <h1>Entre na sua conta</h1>
     <p class="authSub">Seu plano, suas refeições e seus treinos ficam salvos na sua conta. Entre para continuar de onde parou — em qualquer aparelho.</p>
-    <form id="authForm" novalidate>
-      <div class="field">
-        <label for="authEmail">E-mail</label>
-        <input id="authEmail" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
-      </div>
-      <div class="field">
-        <label for="authPassword">Senha</label>
-        <div class="pwdWrap">
-          <input id="authPassword" type="password" autocomplete="current-password" placeholder="Sua senha" required>
-          <button type="button" class="eyeBtn" id="togglePassword" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar / esconder a senha">
-            <svg id="eyeOpenIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-            <svg id="eyeOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3.5 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg>
-          </button>
-        </div>
+    <div id="loginForm">
+      <div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email" placeholder="voce@email.com"></div>
+      <div class="field"><label for="authPassword">Senha</label>
+        <div class="pwWrap"><input id="authPassword" type="password" autocomplete="current-password" placeholder="Sua senha"><button type="button" class="eyeBtn" id="eyeBtn" aria-label="Mostrar senha" onclick="togglePw('authPassword','eyeBtn')"><svg class="icoOn" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="icoOff" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.6 10.6 0 0 1 12 19c-7 0-11-7-11-7a18.5 18.5 0 0 1 4.06-4.94M9.9 5.24A9.5 9.5 0 0 1 12 5c7 0 11 7 11 7a18.4 18.4 0 0 1-2.16 3.19M14.12 14.12A3 3 0 1 1 9.88 9.88"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button></div>
         <p class="small" style="margin-top:6px">Toque no olho para conferir a senha antes de entrar ou criar a conta.</p>
       </div>
-      <div class="authMsg" id="authMsg" role="status" aria-live="polite"></div>
-      <div class="authActions">
-        <button type="submit" class="btn green" id="btnSignIn">Entrar</button>
-        <button type="button" class="btn secondary" id="btnSignUp">Criar conta</button>
+      <div id="authMsg" class="authMsg" style="display:none" role="alert"></div>
+      <button type="button" class="btn green authBtn" id="btnSignIn" onclick="pfSignIn()">Entrar</button>
+      <button type="button" class="btn secondary authBtn" id="btnSignUp" onclick="pfSignUp()">Criar conta</button>
+      <button type="button" class="forgotLink" id="btnForgot" onclick="pfForgot()">Esqueci minha senha</button>
+      <p class="small" style="margin-top:10px">Ainda não tem conta? Preencha e-mail e senha e toque em <strong>Criar conta</strong>. Se pedirmos confirmação, abra o e-mail que enviarmos e clique no link antes de entrar.</p>
+    </div>
+    <div id="recoveryForm" style="display:none">
+      <p class="authSub">Você abriu o link de redefinição de senha. Crie uma senha nova para a sua conta:</p>
+      <div class="field"><label for="newPassword">Nova senha</label>
+        <div class="pwWrap"><input id="newPassword" type="password" autocomplete="new-password" placeholder="Nova senha"><button type="button" class="eyeBtn" id="eyeBtn2" aria-label="Mostrar senha" onclick="togglePw('newPassword','eyeBtn2')"><svg class="icoOn" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="icoOff" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.6 10.6 0 0 1 12 19c-7 0-11-7-11-7a18.5 18.5 0 0 1 4.06-4.94M9.9 5.24A9.5 9.5 0 0 1 12 5c7 0 11 7 11 7a18.4 18.4 0 0 1-2.16 3.19M14.12 14.12A3 3 0 1 1 9.88 9.88"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button></div>
       </div>
-    </form>
-    <p class="authFoot">Ainda não tem conta? Preencha e-mail e senha e toque em <strong>Criar conta</strong>. Se pedirmos confirmação, abra o e-mail que enviarmos e clique no link antes de entrar.</p>
+      <div id="recoveryMsg" class="authMsg" style="display:none" role="alert"></div>
+      <button type="button" class="btn green authBtn" onclick="pfSaveNewPassword()">Salvar nova senha e entrar</button>
+    </div>
   </div>
 </div>
+
 <div class="wrap" id="appRoot" style="display:none">
-  <div class="userBar" id="userBar">
-    <span class="uEmail" id="userEmail"></span>
-    <button type="button" class="btn secondary" id="btnSignOut" style="min-height:40px;padding:8px 16px">Sair</button>
+  <div class="accountBar" id="accountBar">
+    <span class="small" style="color:var(--ink)">Logado como <strong id="accountEmail"></strong></span>
+    <button type="button" class="btn secondary" style="min-height:38px;padding:8px 16px" onclick="pfSignOut()">Sair</button>
   </div>
   <div class="hero">
     <div class="heroText">
@@ -268,27 +262,28 @@ footer{padding:24px 0 10px;color:var(--muted);font-size:13px;line-height:1.6}
       <div id="hojeNextSteps" class="stepList"></div>
       <button type="button" class="btn secondary" style="margin-top:14px" onclick="go('relatorio')">Ver relatório completo da semana</button>
     </div>
-    <div class="card"><h3>Método dos 3 pilares</h3><p class="small">1. <strong>Proteína primeiro</strong> — 30 a 50 g por refeição, começando no café da manhã.<br>2. <strong>Músculo é o órgão da longevidade</strong> — treino de força progressivo, com carga registrada.<br>3. <strong>Consistência vence perfeição</strong> — check-in diário e ajuste semanal, não dieta de 7 dias.</p></div>
+    <div class="card"><h3>Método dos 3 pilares</h3><p class="small">1. <strong>Proteína primeiro</strong> — 30 g ou mais por refeição principal, começando no café da manhã, até fechar os 2,2 g/kg do dia.<br>2. <strong>Músculo é o órgão da longevidade</strong> — treino de força progressivo, com carga registrada.<br>3. <strong>Consistência vence perfeição</strong> — check-in diário e ajuste semanal, não dieta de 7 dias.</p></div>
   </section>
 
   <!-- REFEIÇÕES -->
   <section id="refeicoes" class="panel">
     <div class="card">
       <h2>Cardápio — 5 opções em cada refeição</h2>
-      <p class="small">Cada refeição tem <strong>5 opções de cardápio</strong>, como no app PlanoFit: toque na opção que você quer fazer hoje e a proteína do dia se ajusta sozinha. Dá para montar o dia misturando as opções. Todas seguem a mesma lógica: <strong>proteína em primeiro lugar</strong> — meta de <strong>2,2 g por kg</strong> no dia e <strong>30 a 50 g de proteína nas refeições principais</strong> (café da manhã, almoço e jantar), com o músculo no centro. O que muda de uma opção para outra são só os alimentos: preferência por pratos <strong>tradicionais do Brasil</strong> — PF, cuscuz, tapioca, galinhada, moqueca, escondidinho, baião de dois, feijoada leve e comida de casa.</p>
+      <p class="small">Cada refeição tem <strong>5 opções de cardápio</strong>, como no app PlanoFit: toque na opção que você quer fazer hoje e a proteína do dia se ajusta sozinha. Dá para montar o dia misturando as opções. Todas seguem a mesma lógica: <strong>proteína em primeiro lugar</strong> — meta de <strong>2,2 g por kg</strong> no dia e <strong>30 g ou mais de proteína nas refeições principais</strong> (café da manhã, almoço e jantar — as opções reforçadas passam de 50 g), com o músculo no centro. O que muda de uma opção para outra são só os alimentos: preferência por pratos <strong>tradicionais do Brasil</strong> — PF, cuscuz, tapioca, carne de sol, queijo coalho, baião de dois, macaxeira, inhame, milho, feijão verde e fradinho, galinhada, moqueca, feijoada leve, frango caipira, carne de panela e comida de casa.</p><p class="small">Abaixo das refeições, o quadro <strong>Dia montado</strong> soma a proteína das opções que você escolheu, compara com a meta do seu perfil e mostra quanto falta ou sobra. Se faltar, ele sugere a troca por uma opção com mais proteína ou um complemento (ovo, queijo coalho, frango desfiado…) que feche o dia sem estourar as calorias — ou monte tudo de uma vez no botão <strong>Montar o dia para bater a meta</strong>.</p>
       <p id="personalNote" class="small" style="background:var(--surface2);padding:12px;border-radius:12px">Personalização: preencha em Perfil os alimentos que você ama e os que não gosta — as opções com o que você ama sobem para o topo e as que têm o que você evita mostram a troca na hora, mantendo a proteína da refeição.</p>
       <div id="meals"></div>
       <div style="margin-top:14px"><div style="display:flex;justify-content:space-between"><strong>Proteína do dia</strong><span id="proteinTotalLabel"></span></div><div class="progress"><i id="proteinBar" style="width:0%"></i></div></div>
+      <div id="daySummary"></div>
     </div>
 
     <div class="card">
       <h2>Lista de compras da semana</h2><p class="small">Gerada a partir deste cardápio (quantidades para 7 dias, 1 pessoa). Baixe e leve ao mercado ou à feira.</p>
       <div class="shop">
         <div><h3>🥩 Proteínas</h3><ul>
-          <li><span class="dot"></span>Peito de frango — 1,4 kg</li><li><span class="dot"></span>Patinho moído — 700 g</li><li><span class="dot"></span>Carne de sol — 300 g</li><li><span class="dot"></span>Peixe para moqueca (cação/tilápia) — 600 g</li><li><span class="dot"></span>Ovos — 30 un.</li><li><span class="dot"></span>Iogurte natural / coalhada — 5 potes</li><li><span class="dot"></span>Queijo minas / cottage — 400 g</li><li><span class="dot"></span>Queijo coalho — 200 g</li><li><span class="dot"></span>Leite — 2 L</li>
+          <li><span class="dot"></span>Peito de frango — 1,4 kg</li><li><span class="dot"></span>Frango caipira — 800 g</li><li><span class="dot"></span>Patinho moído — 700 g</li><li><span class="dot"></span>Carne de sol — 300 g</li><li><span class="dot"></span>Peixe para moqueca (cação/tilápia) — 600 g</li><li><span class="dot"></span>Ovos — 30 un.</li><li><span class="dot"></span>Iogurte natural / coalhada — 5 potes</li><li><span class="dot"></span>Queijo minas / cottage — 400 g</li><li><span class="dot"></span>Queijo coalho — 200 g</li><li><span class="dot"></span>Leite — 2 L</li>
         </ul></div>
         <div><h3>🥬 Feira e hortifruti</h3><ul>
-          <li><span class="dot"></span>Couve, alface e tomate — 1 maço / cada</li><li><span class="dot"></span>Banana, mamão e laranja — 1 dúzia total</li><li><span class="dot"></span>Batata-doce — 800 g</li><li><span class="dot"></span>Mandioca — 600 g</li><li><span class="dot"></span>Inhame — 500 g</li><li><span class="dot"></span>Milho verde — 2 espigas</li><li><span class="dot"></span>Cebola, alho, cheiro-verde e pimentão</li><li><span class="dot"></span>Limão — 6 un.</li>
+          <li><span class="dot"></span>Couve, alface e tomate — 1 maço / cada</li><li><span class="dot"></span>Banana, mamão e laranja — 1 dúzia total</li><li><span class="dot"></span>Batata-doce — 800 g</li><li><span class="dot"></span>Mandioca — 600 g</li><li><span class="dot"></span>Inhame — 500 g</li><li><span class="dot"></span>Milho verde — 2 espigas</li><li><span class="dot"></span>Feijão verde — 500 g</li><li><span class="dot"></span>Cebola, alho, cheiro-verde e pimentão</li><li><span class="dot"></span>Limão — 6 un.</li>
         </ul></div>
         <div><h3>🫘 Despensa brasileira</h3><ul>
           <li><span class="dot"></span>Arroz — 1 kg</li><li><span class="dot"></span>Feijão preto ou carioca — 1 kg</li><li><span class="dot"></span>Feijão fradinho (baião de dois) — 500 g</li><li><span class="dot"></span>Flocão de milho (cuscuz) — 500 g</li><li><span class="dot"></span>Goma de tapioca — 500 g</li><li><span class="dot"></span>Pão de queijo (massa ou congelado) — 400 g</li><li><span class="dot"></span>Farinha de mandioca (farofa) — 300 g</li><li><span class="dot"></span>Aveia — 300 g</li><li><span class="dot"></span>Leite de coco — 200 ml</li><li><span class="dot"></span>Azeite, sal e temperos naturais</li>
@@ -440,7 +435,7 @@ footer{padding:24px 0 10px;color:var(--muted);font-size:13px;line-height:1.6}
           <option value="1.9">Atleta / trabalho físico intenso — treino diário + esforço físico</option>
         </select><p class="small">Isso calcula suas calorias. Não é o número de treinos.</p></div>
         <div class="field"><label>Dias de treino de força por semana</label><select id="pDays" onchange="buildSplit()"><option value="" selected>Selecione</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><p class="small">Isso define a divisão dos treinos da semana e a cobrança do Relatório.</p></div>
-        <div class="field"><label>Quantas refeições você faz por dia?</label><select id="pMealCount" onchange="applyMealCount()"><option value="" selected>Selecione</option><option>3</option><option>4</option><option>5</option><option>6</option></select><p class="small">Isso divide sua meta de proteína entre as refeições do dia, ajusta a contagem de refeições do check-in e o cardápio da aba Refeições passa a mostrar só essas refeições.</p></div>
+        <div class="field"><label>Quantas refeições você faz por dia?</label><select id="pMealCount" onchange="applyMealCount()"><option value="" selected>Selecione</option><option>4</option><option>5</option><option>6</option></select><p class="small">Isso divide sua meta de proteína entre as refeições do dia, ajusta a contagem de refeições do check-in e o cardápio da aba Refeições passa a mostrar só essas refeições.</p></div>
         <div class="field"><label>Onde você treina?</label><select id="pPlace" onchange="buildSplit()"><option value="" selected>Selecione</option><option value="academia">Academia — equipamentos completos</option><option value="casa">Em casa — halteres e peso do corpo</option><option value="ambos">Dos dois jeitos — academia e em casa</option></select><p class="small">Quem treina em casa usa a versão dos treinos com halteres e peso do corpo: a aba Treinos troca as máquinas pelas adaptações.</p></div>
       </div>
       <div class="card" style="background:var(--surface2);margin:14px 0 0"><h3>Como funciona o nível de atividade?</h3><p class="small"><strong>Não é a mesma coisa que dias de treino.</strong><br><br>• <strong>Nível de atividade</strong> = quanto você se mexe no dia inteiro (trabalho, passos, rotina). Ele define suas calorias.<br>• <strong>Dias de treino</strong> = quantas vezes por semana você faz musculação. Ele define a divisão dos treinos: 2 dias = A/B • 3 dias = A/B/C • 4 dias = A/B/C/D • 5 dias = A/B/C/D/E • 6 dias = A/B/C duas vezes.<br><br>Exemplo: quem trabalha sentada e treina 4x é “levemente a moderadamente ativa”, mesmo treinando bastante.</p></div>
@@ -454,7 +449,7 @@ footer{padding:24px 0 10px;color:var(--muted);font-size:13px;line-height:1.6}
       <div id="metricsHistory"></div>
       <button type="button" class="btn secondary" style="margin-top:12px" onclick="go('metricas')">Ver histórico completo na aba Métricas</button>
     </div>
-    <div class="card"><h3>Usar no celular 📱</h3><p class="small">Esta página funciona em qualquer celular pelo navegador, sem instalar. No iPhone: Compartilhar → “Adicionar à Tela de Início”. No Android: menu ⋮ → “Adicionar à tela inicial”. Ela vira um ícone igual a um aplicativo. Seus dados ficam salvos neste aparelho, direto no navegador: é só abrir a página de novo que eles voltam do mesmo jeito.</p></div>
+    <div class="card"><h3>Usar no celular 📱</h3><p class="small">Esta página funciona em qualquer celular pelo navegador, sem instalar. No iPhone: Compartilhar → “Adicionar à Tela de Início”. No Android: menu ⋮ → “Adicionar à tela inicial”. Ela vira um ícone igual a um aplicativo. Seus dados ficam salvos na sua conta: é só entrar com seu e-mail e senha, neste ou em outro aparelho, que eles voltam do mesmo jeito.</p></div>
   </section>
 
   <footer>Não substitui acompanhamento médico ou nutricional individual. Ajuste as cargas com um profissional de educação física.</footer>
@@ -464,46 +459,46 @@ footer{padding:24px 0 10px;color:var(--muted);font-size:13px;line-height:1.6}
 var state={checkins:[],metrics:[],proteinTarget:0,kcal:0};
 var meals=[
  {time:"07:00",title:"Café da manhã",options:[
-  {name:"Cuscuz proteico",desc:"Cuscuz de flocão com 2 ovos mexidos, queijo minas, leite e café. Primeira refeição forte, como manda o protocolo.",q:"Flocão de milho 60 g (≈ ¾ de xícara) • 2 ovos • Queijo minas 30 g (1 fatia grossa) • Leite 200 ml (1 copo) • Café à vontade, sem açúcar ou com adoçante",p:32,c:38,g:14,kcal:410},
-  {name:"Tapioca de frango com queijo",desc:"Tapioca grande recheada de frango desfiado e queijo minas, com café com leite. Proteína alta logo cedo, sem ovo.",q:"Goma de tapioca 70 g (1 tapioca grande) • Frango desfiado 90 g • Queijo minas 20 g (1 fatia) • Leite 150 ml no café",p:30,c:42,g:12,kcal:400},
-  {name:"Omelete com pão francês e mamão",desc:"Omelete de 3 ovos com queijo minas, pão francês e mamão. O clássico de padaria, ajustado para bater a proteína.",q:"3 ovos • Queijo minas 20 g (1 fatia) • Pão francês 1 un. (50 g) • Mamão ½ un. pequena • Café à vontade",p:31,c:36,g:16,kcal:420},
-  {name:"Inhame com carne de sol e ovos",desc:"Café nordestino completo: inhame cozido, carne de sol desfiada acebolada e 2 ovos mexidos, com café com leite. Tradição do Nordeste com proteína de refeição principal.",q:"Inhame cozido 180 g • Carne de sol desfiada 70 g • 2 ovos mexidos • Leite 150 ml no café • Cheiro-verde à vontade",p:34,c:38,g:15,kcal:440},
-  {name:"Pão de queijo com ovos e café com leite",desc:"Café mineiro: pão de queijo, ovos mexidos com queijo minas e café com leite, com uma laranja. Bem brasileiro e dentro dos 30–50 g de proteína.",q:"Pão de queijo 2 un. médias (70 g) • 2 ovos mexidos • Queijo minas 20 g (1 fatia) • Leite 200 ml (1 copo) no café • Laranja 1 un.",p:30,c:40,g:17,kcal:450}
+  {name:"Cuscuz proteico reforçado",desc:"Cuscuz de flocão com frango desfiado, 2 ovos mexidos, queijo coalho dourado e café com leite. É o café mais forte do cardápio — já abre o dia com mais de 50 g de proteína.",q:"Flocão de milho 45 g (≈ ½ xícara) • Frango desfiado 80 g • 2 ovos mexidos • Queijo coalho 25 g dourado • Leite 200 ml (1 copo) no café • Café à vontade, sem açúcar ou com adoçante",p:51,c:42,g:25,kcal:600},
+  {name:"Omelete de frango com queijo minas",desc:"Omelete de padaria com 3 ovos e frango desfiado, queijo minas derretido e café com leite. Muita proteína com pouca caloria — o café que mais ajuda a fechar o dia na meta.",q:"3 ovos • Frango desfiado 60 g • Queijo minas 20 g (1 fatia) • Leite 150 ml no café • Cheiro-verde e tomate a gosto",p:47,c:8,g:25,kcal:445},
+  {name:"Macaxeira com frango caipira e ovo",desc:"Macaxeira cozida (aipim) com frango caipira desfiado bem temperado e ovo mexido, com café com leite. Comida de interior do Nordeste, com proteína de refeição principal logo cedo.",q:"Macaxeira cozida 160 g • Frango caipira desfiado 100 g • 1 ovo mexido • Leite 150 ml no café • Cheiro-verde à vontade",p:43,c:60,g:10,kcal:500},
+  {name:"Tapioca de frango com queijo coalho",desc:"Tapioca grande recheada de frango desfiado e queijo coalho dourado, com café com leite. Proteína alta logo cedo, bem nordestina.",q:"Goma de tapioca 60 g (1 tapioca grande) • Frango desfiado 100 g • Queijo coalho 20 g dourado • Leite 150 ml no café",p:41,c:50,g:11,kcal:465},
+  {name:"Inhame com carne de sol e ovos",desc:"Café nordestino completo: inhame cozido, carne de sol desfiada acebolada e 2 ovos mexidos, com café com leite. Tradição do Nordeste com proteína de refeição principal.",q:"Inhame cozido 170 g • Carne de sol desfiada 60 g • 2 ovos mexidos • Leite 150 ml no café • Cheiro-verde à vontade",p:35,c:52,g:20,kcal:530}
  ]},
  {time:"10:00",title:"Lanche da manhã",options:[
-  {name:"Iogurte com banana e aveia",desc:"Iogurte natural com banana e 1 col. de aveia. Prático para levar e montar na véspera.",q:"Iogurte natural 170 g (1 pote) • Banana 1 un. média • Aveia 10 g (1 col. de sopa)",p:18,c:28,g:6,kcal:240},
-  {name:"Vitamina de banana com pasta de amendoim",desc:"Leite batido com banana, aveia e pasta de amendoim. Boa para quem tem dificuldade de comer de manhã.",q:"Leite 250 ml (1 copo grande) • Banana 1 un. média • Aveia 20 g (2 col. de sopa) • Pasta de amendoim 10 g (1 col. de chá cheia)",p:15,c:34,g:9,kcal:280},
-  {name:"Sanduíche de cottage com tomate",desc:"Pão integral com cottage temperado e tomate. Leve, salgado e fácil de transportar.",q:"Pão de forma integral 2 fatias • Cottage 80 g (3 col. de sopa) • Tomate em rodelas e orégano à vontade",p:16,c:26,g:5,kcal:220},
-  {name:"Vitamina de mamão com leite e ovo cozido",desc:"Vitamina de mamão bem brasileira com leite e aveia, mais 1 ovo cozido ao lado. O lanche entra como apoio de proteína, sem roubar o espaço das refeições principais de 30–50 g.",q:"Leite 250 ml (1 copo grande) • Mamão 150 g • Aveia 20 g (2 col. de sopa) • Ovo cozido 1 un.",p:17,c:32,g:8,kcal:270},
-  {name:"Mini sanduíche de padaria com frango",desc:"Pão francês pequeno com frango desfiado e requeijão, do jeito da padaria brasileira. Prático para levar e ajuda a não chegar no almoço com a proteína atrasada.",q:"Pão francês 1 un. pequena (50 g) • Frango desfiado 70 g • Requeijão light 15 g (1 col. de sopa) • Alface e tomate à vontade",p:22,c:28,g:7,kcal:260}
+  {name:"Mini sanduíche de padaria com frango",desc:"Pão francês com frango desfiado e requeijão, do jeito da padaria brasileira. É o lanche da manhã mais proteico — ajuda a não chegar no almoço com a proteína atrasada.",q:"Pão francês 1 un. (50 g) • Frango desfiado 70 g • Requeijão light 15 g (1 col. de sopa) • Alface e tomate à vontade",p:27,c:28,g:6,kcal:275},
+  {name:"Tapioca de queijo coalho com ovo e frango",desc:"Tapioca com queijo coalho dourado, ovo mexido e frango desfiado, bem nordestina. Salgada, sustenta e empurra a proteína do dia sem pesar.",q:"Goma de tapioca 50 g (1 tapioca média) • Frango desfiado 40 g • Queijo coalho 30 g • 1 ovo mexido • Orégano e tomate a gosto",p:25,c:40,g:12,kcal:370},
+  {name:"Vitamina de mamão com leite e ovos cozidos",desc:"Vitamina de mamão bem brasileira com leite e aveia, mais 2 ovos cozidos ao lado. O lanche entra como apoio forte de proteína, sem roubar o espaço das refeições principais.",q:"Leite 250 ml (1 copo grande) • Mamão 150 g • Aveia 20 g (2 col. de sopa) • Ovos cozidos 2 un.",p:24,c:38,g:13,kcal:365},
+  {name:"Iogurte grego com banana e aveia",desc:"Iogurte tipo grego com banana e aveia — mais proteína que o iogurte comum, no mesmo pote. Prático para levar e montar na véspera.",q:"Iogurte tipo grego natural 200 g (1 pote grande) • Banana 1 un. média • Aveia 20 g (2 col. de sopa)",p:22,c:38,g:7,kcal:300},
+  {name:"Vitamina de banana com leite e ovo cozido",desc:"Leite batido com banana e aveia, mais 1 ovo cozido ao lado. Boa para quem tem dificuldade de comer de manhã e não quer perder proteína.",q:"Leite 200 ml (1 copo) • Banana 1 un. média • Aveia 10 g (1 col. de sopa) • Ovo cozido 1 un.",p:16,c:36,g:8,kcal:285}
  ]},
  {time:"12:30",title:"Almoço",options:[
-  {name:"PF completo de frango",desc:"Arroz, feijão preto, frango grelhado, couve refogada, farofa leve e salada de tomate com limão. O PF de todo dia, na medida certa.",q:"Arroz cozido 150 g (4 col. de servir) • Feijão 120 g (1 concha média) • Frango grelhado 150 g (1 filé grande) • Couve refogada 80 g • Farofa 15 g (1 col. de sopa) • Salada e tomate à vontade",p:45,c:52,g:15,kcal:560},
-  {name:"PF de patinho com ovo cozido",desc:"Arroz, feijão carioca, patinho moído refogado, ovo cozido, couve e vinagrete. Troca o frango sem perder proteína.",q:"Arroz cozido 150 g (4 col. de servir) • Feijão carioca 120 g (1 concha média) • Patinho moído 130 g • Ovo cozido 1 un. • Couve refogada 80 g • Vinagrete à vontade",p:44,c:50,g:17,kcal:580},
-  {name:"Galinhada completa",desc:"Galinhada de frango com o arroz cozido junto, feijão fradinho ao lado e salada. Prato único brasileiro que já vem montado.",q:"Galinhada (arroz + frango cozidos juntos) 350 g (1 prato fundo) • Feijão fradinho 100 g (1 concha pequena) • Salada de alface e tomate à vontade • Laranja 1 un. de sobremesa",p:42,c:54,g:14,kcal:570},
-  {name:"Feijoada leve com couve e laranja",desc:"Feijoada leve de feijão preto com lombo e patinho, couve refogada, arroz, farofa leve e laranja. O prato mais tradicional do Brasil, em porção que mantém 30–50 g de proteína sem exagero de gordura.",q:"Feijão preto com carnes 250 g (1 concha grande, mais feijão que carne) • Arroz cozido 120 g (3 col. de servir) • Couve refogada 80 g • Farofa 15 g (1 col. de sopa) • Laranja 1 un.",p:40,c:52,g:16,kcal:590},
-  {name:"Baião de dois com carne de sol e queijo coalho",desc:"Baião de dois nordestino: arroz e feijão fradinho cozidos juntos, carne de sol desfiada e queijo coalho dourado, com vinagrete. Tradição brasileira com proteína completa na refeição.",q:"Baião de dois pronto 320 g (arroz + feijão fradinho) • Carne de sol desfiada 80 g • Queijo coalho 30 g dourado • Vinagrete à vontade",p:43,c:50,g:17,kcal:580}
+  {name:"PF completo de frango reforçado",desc:"Arroz, feijão preto, filé de frango grelhado grande, couve refogada, farofa leve e salada de tomate com limão. O PF de todo dia, com a porção de frango aumentada para passar de 50 g de proteína.",q:"Arroz cozido 140 g (4 col. de servir) • Feijão 120 g (1 concha média) • Frango grelhado 150 g (1 filé grande) • Couve refogada 80 g • Farofa 15 g (1 col. de sopa) • Salada e tomate à vontade",p:54,c:54,g:12,kcal:545},
+  {name:"Frango caipira com feijão verde",desc:"Frango caipira cozido no molho com cheiro-verde, em porção generosa, com arroz soltinho e feijão verde (o feijão-de-corda novo) refogado com cebola. Comida de interior do Nordeste, com proteína completa na refeição.",q:"Frango caipira cozido 190 g (com molho) • Arroz cozido 130 g (3–4 col. de servir) • Feijão verde cozido 120 g (1 concha média) • Vinagrete e salada à vontade",p:49,c:50,g:16,kcal:545},
+  {name:"Galinhada completa",desc:"Galinhada de frango com o arroz cozido junto, feijão fradinho ao lado e salada. Prato único brasileiro que já vem montado, com frango em pedaços generosos.",q:"Galinhada (arroz + frango cozidos juntos) 370 g (1 prato fundo bem servido) • Feijão fradinho 100 g (1 concha pequena) • Salada de alface e tomate à vontade • Laranja 1 un. de sobremesa",p:46,c:56,g:13,kcal:525},
+  {name:"Baião de dois com carne de sol e queijo coalho",desc:"Baião de dois nordestino: arroz e feijão fradinho cozidos juntos, carne de sol desfiada em porção maior e queijo coalho dourado, com vinagrete. Tradição brasileira com proteína completa na refeição.",q:"Baião de dois pronto 300 g (arroz + feijão fradinho) • Carne de sol desfiada 90 g • Queijo coalho 40 g dourado • Vinagrete à vontade",p:43,c:52,g:25,kcal:605},
+  {name:"Feijoada leve com couve e laranja",desc:"Feijoada leve de feijão preto com lombo e patinho, couve refogada, arroz, farofa leve e laranja. O prato mais tradicional do Brasil, na versão mais leve do almoço — boa para os dias em que as outras refeições carregam a proteína.",q:"Feijão preto com carnes 250 g (1 concha grande, mais feijão que carne) • Arroz cozido 110 g (3 col. de servir) • Couve refogada 80 g • Farofa 15 g (1 col. de sopa) • Laranja 1 un.",p:34,c:42,g:14,kcal:430}
  ]},
  {time:"16:00",title:"Lanche da tarde",options:[
-  {name:"Tapioca com frango desfiado",desc:"Tapioca com frango desfiado e uma fruta. É o lanche que mais salva a meta de proteína do dia.",q:"Goma de tapioca 50 g (1 tapioca média) • Frango desfiado 80 g • Fruta 1 un. média (maçã, laranja ou ½ mamão papaia)",p:24,c:30,g:8,kcal:300},
-  {name:"Cuscuz com ovos e queijo",desc:"Cuscuz pequeno com 2 ovos mexidos e queijo minas. Versão da tarde do café da manhã que funciona.",q:"Flocão de milho 50 g (≈ ½ xícara) • 2 ovos • Queijo minas 20 g (1 fatia) • Café ou chá à vontade",p:22,c:28,g:11,kcal:310},
-  {name:"Sanduíche de atum",desc:"Pão integral com atum e requeijão light, alface e tomate. Monta em 5 minutos e segura até o jantar.",q:"Pão de forma integral 2 fatias • Atum em água 100 g (½ lata grande, escorrido) • Requeijão light 15 g (1 col. de sopa) • Alface e tomate à vontade",p:26,c:24,g:7,kcal:280},
-  {name:"Milho verde cozido com ovos e queijo minas",desc:"Milho cozido de feira e de festa junina, com 2 ovos cozidos e queijo minas. Lanche brasileiro simples que protege a meta de proteína até o jantar.",q:"Milho verde cozido 1 espiga média (150 g) • 2 ovos cozidos • Queijo minas 20 g (1 fatia) • Sal e cheiro-verde a gosto",p:23,c:30,g:10,kcal:300},
-  {name:"Escondidinho pequeno de batata-doce com frango",desc:"Porção de lanche do escondidinho: purê de batata-doce sobre frango desfiado bem temperado. Pode ficar pronto na geladeira e só aquecer.",q:"Batata-doce amassada 150 g • Frango desfiado 90 g • Queijo minas 15 g por cima • Cheiro-verde à vontade",p:25,c:32,g:7,kcal:290}
+  {name:"Escondidinho pequeno de batata-doce com frango",desc:"Porção de lanche do escondidinho: purê de batata-doce sobre frango desfiado bem temperado, com a porção de frango aumentada. É o lanche da tarde mais proteico. Pode ficar pronto na geladeira e só aquecer.",q:"Batata-doce amassada 150 g • Frango desfiado 100 g • Queijo minas 15 g por cima • Cheiro-verde à vontade",p:34,c:30,g:6,kcal:310},
+  {name:"Tapioca com frango desfiado",desc:"Tapioca com frango desfiado em porção maior e uma fruta. É o lanche que mais salva a meta de proteína do dia.",q:"Goma de tapioca 50 g (1 tapioca média) • Frango desfiado 100 g • Fruta 1 un. média (maçã, laranja ou ½ mamão papaia)",p:32,c:46,g:6,kcal:365},
+  {name:"Sanduíche de atum com ovo",desc:"Pão integral com atum, ovo cozido e requeijão light, alface e tomate. Monta em 5 minutos, tem proteína de refeição e segura até o jantar.",q:"Pão de forma integral 2 fatias • Atum em água 80 g (escorrido) • Ovo cozido 1 un. • Requeijão light 15 g (1 col. de sopa) • Alface e tomate à vontade",p:32,c:25,g:8,kcal:300},
+  {name:"Cuscuz com ovos e queijo coalho",desc:"Cuscuz pequeno com 2 ovos mexidos e queijo coalho dourado em porção maior. Versão nordestina da tarde do café da manhã que funciona.",q:"Flocão de milho 45 g (≈ ½ xícara) • 2 ovos • Queijo coalho 35 g dourado • Café ou chá à vontade",p:25,c:35,g:19,kcal:410},
+  {name:"Milho verde cozido com ovos e queijo minas",desc:"Milho cozido de feira e de festa junina, com 2 ovos cozidos e queijo minas. Lanche brasileiro simples que protege a meta de proteína até o jantar.",q:"Milho verde cozido 120 g (1 espiga pequena) • 2 ovos cozidos • Queijo minas 30 g (1 fatia grossa) • Sal e cheiro-verde a gosto",p:22,c:22,g:12,kcal:285}
  ]},
  {time:"19:30",title:"Jantar",options:[
-  {name:"Moqueca de peixe com arroz",desc:"Moqueca de cação ou tilápia com leite de coco, pimentão e cheiro-verde, com arroz branco e salada.",q:"Peixe já pronto 150 g • Arroz cozido 120 g (3 col. de servir) • Caldo da moqueca com pimentão e tomate à vontade • Salada verde à vontade",p:38,c:36,g:14,kcal:470},
-  {name:"Escondidinho de mandioca com patinho",desc:"Puré de mandioca sobre patinho moído refogado, gratinado com queijo minas, e salada verde ao lado.",q:"Mandioca cozida e amassada 200 g • Patinho moído 130 g • Queijo minas 20 g por cima • Salada verde à vontade",p:37,c:40,g:15,kcal:500},
-  {name:"Frango xadrez caseiro",desc:"Frango em cubos com pimentão, cebola e cenoura no shoyu light, com arroz. Rápido de frigideira, cara de restaurante.",q:"Frango em cubos 150 g • Pimentão, cebola e cenoura 150 g no total • Arroz cozido 100 g (3 col. de servir rasas) • Shoyu light 15 ml (1 col. de sopa)",p:36,c:34,g:12,kcal:450},
-  {name:"Caldo de mandioca com frango desfiado",desc:"Caldo mineiro de mandioca batida com frango desfiado e couve fatiada. Jantar de panela única, bem brasileiro, com proteína de refeição principal.",q:"Mandioca cozida e batida 220 g • Frango desfiado 130 g • Couve fatiada 50 g • Cheiro-verde e pimenta a gosto",p:37,c:38,g:10,kcal:470},
-  {name:"Arroz carreteiro com ovo cozido",desc:"Arroz carreteiro do Sul e do Centro-Oeste, com patinho em cubos bem temperado e ovo cozido, mais salada verde. Tradição de tropeiro adaptada para bater a proteína do jantar.",q:"Arroz carreteiro pronto 300 g (arroz + patinho em cubos) • Ovo cozido 1 un. • Salada verde e tomate à vontade",p:38,c:42,g:14,kcal:510}
+  {name:"Moqueca de peixe reforçada",desc:"Moqueca de cação ou tilápia com leite de coco, pimentão e cheiro-verde, com a porção de peixe aumentada, arroz branco e salada. É o jantar mais proteico — e um dos mais leves em calorias.",q:"Peixe já pronto 185 g • Arroz cozido 110 g (3 col. de servir) • Caldo da moqueca com pimentão e tomate à vontade • Salada verde à vontade",p:51,c:36,g:12,kcal:455},
+  {name:"Carne de panela com macaxeira",desc:"Carne de panela desmanchando no molho de tomate e cebola, em porção generosa, com macaxeira cozida e couve refogada. Comida de casa brasileira que segura a proteína do jantar.",q:"Carne de panela (patinho ou acém) 160 g com molho • Macaxeira cozida 150 g • Couve refogada 80 g • Cheiro-verde à vontade",p:46,c:58,g:13,kcal:535},
+  {name:"Escondidinho de mandioca com patinho",desc:"Puré de mandioca sobre patinho moído refogado em porção maior, gratinado com queijo minas, e salada verde ao lado.",q:"Mandioca cozida e amassada 170 g • Patinho moído 140 g • Queijo minas 20 g por cima • Salada verde à vontade",p:44,c:64,g:12,kcal:540},
+  {name:"Caldo de mandioca com frango desfiado",desc:"Caldo mineiro de mandioca batida com frango desfiado generoso e couve fatiada. Jantar de panela única, bem brasileiro, com proteína de refeição principal.",q:"Mandioca cozida e batida 200 g • Frango desfiado 130 g • Couve fatiada 50 g • Cheiro-verde e pimenta a gosto",p:43,c:66,g:7,kcal:500},
+  {name:"Arroz carreteiro com ovo cozido",desc:"Arroz carreteiro do Sul e do Centro-Oeste, com patinho em cubos bem temperado e ovo cozido, mais salada verde. É o jantar mais leve em proteína — bom para os dias em que o café e o almoço já carregaram a meta.",q:"Arroz carreteiro pronto 280 g (arroz + patinho em cubos) • Ovo cozido 1 un. • Salada verde e tomate à vontade",p:36,c:52,g:10,kcal:440}
  ]},
  {time:"21:30",title:"Ceia (opcional — se faltar proteína)",options:[
-  {name:"Coalhada ou leite com canela",desc:"Coalhada / iogurte ou leite morno com canela — só nos dias em que o total ficou abaixo da meta.",q:"Coalhada ou iogurte natural 170 g (1 pote) — ou leite morno 200 ml (1 copo) com canela",p:12,c:10,g:4,kcal:120},
-  {name:"Iogurte grego com morangos",desc:"Iogurte tipo grego natural com morangos. Mais proteína que o iogurte comum, no mesmo pote.",q:"Iogurte tipo grego natural 170 g (1 pote) • Morangos 5 un. médias",p:14,c:12,g:5,kcal:140},
-  {name:"Ovo cozido com leite",desc:"Ovo cozido e um copo pequeno de leite. Simples e fecha o dia sem pesar.",q:"Ovo cozido 1 un. • Leite 150 ml (1 copo pequeno), morno ou gelado, com canela se quiser",p:13,c:9,g:8,kcal:150},
-  {name:"Mingau de aveia com leite, banana e canela",desc:"Mingau de ceia bem brasileiro, com leite e banana. Entra só para completar o que faltou da meta de 2,2 g/kg no dia, sem virar outra refeição.",q:"Leite 200 ml (1 copo) • Aveia 20 g (2 col. de sopa) • Banana ½ un. média amassada • Canela à vontade",p:11,c:26,g:5,kcal:180},
-  {name:"Queijo minas com leite morno",desc:"Queijo minas com leite morno e canela, no estilo lanche da noite de casa brasileira. Fecha a proteína do dia de forma leve.",q:"Queijo minas 40 g (1 fatia grossa e ½) • Leite morno 180 ml (1 copo pequeno) • Canela à vontade",p:15,c:10,g:8,kcal:170}
+  {name:"Coalhada com queijo minas",desc:"Coalhada cremosa com queijo minas picado por cima. É a ceia mais proteica — fecha o restinho da meta sem virar outra refeição.",q:"Coalhada ou iogurte tipo grego 170 g (1 pote) • Queijo minas 20 g (1 fatia) picado • Canela à vontade",p:19,c:10,g:8,kcal:190},
+  {name:"Iogurte grego com morangos",desc:"Iogurte tipo grego natural em pote maior, com morangos. Mais proteína que o iogurte comum.",q:"Iogurte tipo grego natural 200 g (1 pote grande) • Morangos 5 un. médias",p:18,c:15,g:6,kcal:185},
+  {name:"Iogurte grego com canela",desc:"Iogurte tipo grego com canela — só nos dias em que o total ficou um pouco abaixo da meta.",q:"Iogurte tipo grego natural 200 g (1 pote grande) • Canela à vontade",p:17,c:11,g:6,kcal:165},
+  {name:"Ovos cozidos com leite",desc:"Dois ovos cozidos e um copo pequeno de leite. Simples e fecha o dia sem pesar.",q:"Ovos cozidos 2 un. • Leite 150 ml (1 copo pequeno), morno ou gelado, com canela se quiser",p:17,c:7,g:13,kcal:215},
+  {name:"Mingau de aveia com leite, banana e canela",desc:"Mingau de ceia bem brasileiro, com leite e banana. Entra só para completar o que faltou da meta de 2,2 g/kg no dia, sem virar outra refeição.",q:"Leite 200 ml (1 copo) • Aveia 20 g (2 col. de sopa) • Banana ½ un. média amassada • Canela à vontade",p:11,c:26,g:5,kcal:180}
  ]}
 ];
 var mealSel=[0,0,0,0,0,0];
@@ -617,7 +612,7 @@ function foodHits(list,opt){
  return list.filter(function(term){return hay.indexOf(term)>-1});
 }
 function swapHint(terms){
- return 'Troca mantendo a proteína: substitua '+terms.join(', ')+' por frango desfiado, ovo, queijo minas, cottage ou patinho na mesma porção de proteína da opção (30–50 g nas refeições principais). Se a troca for leite/iogurte, use a versão sem lactose que você tolera, sem cortar a proteína.';
+ return 'Troca mantendo a proteína: substitua '+terms.join(', ')+' por frango desfiado, ovo, queijo minas, cottage ou patinho na mesma porção de proteína da opção (30 g ou mais nas refeições principais). Se a troca for leite/iogurte, use a versão sem lactose que você tolera, sem cortar a proteína.';
 }
 function renderMeals(){
  var likesEl=document.getElementById('pLikes'), disEl=document.getElementById('pDislikes');
@@ -625,11 +620,11 @@ function renderMeals(){
  var dislikes=parseFoodList(disEl?disEl.value:'');
  var vis=visibleMealIdx(mealsPerDay());
  var targets=state.proteinTarget>0?mealTargetGrams():null;
- var total=0; var html='';
+ var total=0,totalK=0; var html='';
  vis.forEach(function(mi,k){
    var m=meals[mi];
    if(mealSel[mi]==null||mealSel[mi]>=m.options.length)mealSel[mi]=0;
-   var sel=m.options[mealSel[mi]]; total+=sel.p;
+   var sel=m.options[mealSel[mi]]; total+=sel.p; totalK+=sel.kcal;
    var scored=m.options.map(function(o,oi){
      var lh=foodHits(likes,o), dh=foodHits(dislikes,o);
      return {o:o,oi:oi,lh:lh,dh:dh,score:lh.length*10-dh.length*20};
@@ -654,12 +649,176 @@ function renderMeals(){
    document.getElementById('proteinTotalLabel').textContent=total+' g no cardápio • preencha seu peso no Perfil para ver sua meta de 2,2 g/kg';
    document.getElementById('proteinBar').style.width='0%';
  }
+ renderDaySummary(total,totalK,vis);
+}
+var complements=[
+ {name:"Ovo cozido (1 un.)",p:6,kcal:70},
+ {name:"Queijo coalho dourado (30 g)",p:7,kcal:105},
+ {name:"Leite (1 copo • 200 ml)",p:7,kcal:120},
+ {name:"Queijo minas (40 g)",p:10,kcal:105},
+ {name:"Frango desfiado (50 g)",p:15,kcal:85},
+ {name:"Iogurte tipo grego natural (170 g)",p:14,kcal:140}
+];
+var dayExtras=[];
+function extraCount(i){var n=0;dayExtras.forEach(function(x){if(x===i)n++;});return n;}
+function toggleExtra(i){var k=dayExtras.indexOf(i);if(k>-1)dayExtras.splice(k,1);else dayExtras.push(i);renderMeals();}
+function extrasTotals(){var p=0,k=0;dayExtras.forEach(function(i){p+=complements[i].p;k+=complements[i].kcal;});return{p:p,kcal:k};}
+/* Combinações possíveis de complementos (até 3 porções de cada um):
+   para cada total de proteína alcançável, fica guardada a combinação de menor caloria.
+   É isso que permite fechar o dia exatamente na meta, e não só "perto" dela. */
+var COMP_MAXU=3, compFillMap=null;
+function buildCompFillMap(){
+ if(compFillMap)return compFillMap;
+ var best={}; var idxs=[];
+ function rec(i){
+  if(i===complements.length){
+   var p=0,k=0; idxs.forEach(function(ci){p+=complements[ci].p;k+=complements[ci].kcal;});
+   if(!best[p]||k<best[p].kcal)best[p]={kcal:k,idxs:idxs.slice()};
+   return;
+  }
+  for(var n=0;n<=COMP_MAXU;n++){for(var j=0;j<n;j++)idxs.push(i); rec(i+1); for(var j=0;j<n;j++)idxs.pop();}
+ }
+ rec(0);
+ compFillMap=best; return best;
+}
+/* Para um restante de proteína (gap), devolve as combinações candidatas de complementos:
+   a que bate o restante exato, a de menor sobra e a de menor caloria que alcança o restante. */
+function compFillCandidates(gap){
+ var map=buildCompFillMap(); var out=[]; var seen={};
+ function add(p){if(p==null)return; var e=map[p]; if(!e)return; var key=e.idxs.join(','); if(seen[key])return; seen[key]=1; out.push({p:+p,kcal:e.kcal,idxs:e.idxs});}
+ if(map[gap]!=null)add(gap);
+ var overP=null,cheapP=null,maxP=null;
+ for(var k2 in map){var pi=+k2;
+  if(maxP===null||pi>maxP)maxP=pi;
+  if(pi<gap)continue;
+  if(overP===null||pi<overP)overP=pi;
+  if(cheapP===null||map[pi].kcal<map[cheapP].kcal||(map[pi].kcal===map[cheapP].kcal&&pi<cheapP))cheapP=pi;
+ }
+ add(overP); add(cheapP);
+ if(!out.length)add(maxP);
+ return out;
+}
+function bestSwap(vis,totalWithExtras){
+ var best=null;
+ vis.forEach(function(mi){
+  var m=meals[mi];var cur=m.options[mealSel[mi]];
+  m.options.forEach(function(o,oi){
+   if(oi===mealSel[mi])return;
+   var gain=o.p-cur.p;if(gain<=0)return;
+   var nt=totalWithExtras+gain;
+   var score=Math.abs(state.proteinTarget-nt);
+   if(score>=Math.abs(state.proteinTarget-totalWithExtras))return;
+   if(!best||score<best.score||(score===best.score&&(o.kcal-cur.kcal)<best.kcalDelta))best={mi:mi,oi:oi,gain:gain,name:o.name,meal:m.title,score:score,kcalDelta:o.kcal-cur.kcal};
+  });
+ });
+ return best;
+}
+function suggestComplements(gap,curKcal){
+ var cands=compFillCandidates(gap);
+ var fresh=cands.filter(function(f){return f.idxs.every(function(i){return dayExtras.indexOf(i)<0;});});
+ var pool=fresh.length?fresh:cands;
+ var pick=null;
+ pool.forEach(function(f){if(!pick||f.kcal<pick.kcal)pick=f;});
+ if(!pick)return[];
+ var counts={}; pick.idxs.forEach(function(i){counts[i]=(counts[i]||0)+1;});
+ return Object.keys(counts).map(function(k){var i=+k;return{c:complements[i],i:i,n:counts[i]};});
+}
+function autoBuildDay(){
+ var vis=visibleMealIdx(mealsPerDay());
+ if(!state.proteinTarget){var m0=document.getElementById('dayMsg');if(m0)m0.textContent='Preencha seu peso no Perfil: é dele que sai a sua meta de 2,2 g/kg para eu montar o dia.';return;}
+ var likes=parseFoodList(document.getElementById('pLikes').value);
+ var dislikes=parseFoodList(document.getElementById('pDislikes').value);
+ var T=state.proteinTarget, budget=state.kcal||0;
+ var best=null; var idx=vis.map(function(){return 0;});
+ /* Ordem de preferência do dia montado: 1º fechar exatamente na meta dentro das calorias;
+    2º bater a meta (sobrando o mínimo) dentro das calorias; 3º fechar exato na meta;
+    4º bater a meta sobrando o mínimo; 5º chegar o mais perto possível da meta. */
+ function scoreOf(P,K,ls,f){
+  var P2=P+f.p, K2=K+f.kcal;
+  var short=Math.max(0,T-P2), overP=Math.max(0,P2-T);
+  var overK=budget?Math.max(0,K2-budget):0;
+  var tier=short>0?4:((P2===T&&overK===0)?0:(overK===0?1:(P2===T?2:3)));
+  return{tier:tier,short:short,overP:overP,overK:overK,K:K2,ls:ls,P:P2};
+ }
+ function better(a,b){
+  if(!b)return true;
+  if(a.tier!==b.tier)return a.tier<b.tier;
+  if(a.short!==b.short)return a.short<b.short;
+  if(a.overP!==b.overP)return a.overP<b.overP;
+  if(a.overK!==b.overK)return a.overK<b.overK;
+  if(a.K!==b.K)return a.K<b.K;
+  return a.ls>b.ls;
+ }
+ function rec(k){
+  if(k===vis.length){
+   var P=0,K=0,ls=0;
+   vis.forEach(function(mi,j){var o=meals[mi].options[idx[j]];P+=o.p;K+=o.kcal;ls+=foodHits(likes,o).length*10-foodHits(dislikes,o).length*20;});
+   var gap=T-P;
+   var fills=gap<=0?[{p:0,kcal:0,idxs:[]}]:compFillCandidates(gap);
+   fills.forEach(function(f){
+    var s=scoreOf(P,K,ls,f);
+    if(better(s,best?best.score:null))best={score:s,sel:idx.slice(),idxs:f.idxs.slice()};
+   });
+   return;
+  }
+  for(var i=0;i<meals[vis[k]].options.length;i++){idx[k]=i;rec(k+1);}
+ }
+ rec(0);
+ vis.forEach(function(mi,k){mealSel[mi]=best.sel[k];});
+ dayExtras=best.idxs.slice();
+ renderMeals();
+ var msg=document.getElementById('dayMsg');
+ if(msg){
+  if(best.score.P===T)msg.textContent='Pronto! O dia montado soma exatamente os '+T+' g da sua meta de proteína.';
+  else if(best.score.P>T)msg.textContent='Pronto! O dia montado bate a meta: '+best.score.P+' g de proteína (meta de '+T+' g).';
+  else msg.textContent='Com as opções e complementos do cardápio, o dia chega a '+best.score.P+' g de '+T+' g — reforce a porção de proteína de uma refeição principal para fechar o restante.';
+ }
+ var el=document.getElementById('daySummary');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function renderDaySummary(totalP,totalK,vis){
+ var box=document.getElementById('daySummary');if(!box)return;
+ var ex=extrasTotals();
+ var P=totalP+ex.p,K=totalK+ex.kcal;
+ var html='<h3 style="margin-top:20px">Dia montado — proteína × meta do perfil</h3>';
+ html+='<button type="button" class="btn green" onclick="autoBuildDay()">Montar o dia para bater a meta</button> <span id="dayMsg" class="small"></span>';
+ if(!state.proteinTarget){
+  html+='<div class="alert info" style="margin-top:12px"><span class="alertTag">Dia montado</span><br>Seu dia montado soma <strong>'+P+' g de proteína</strong> e <strong>'+K+' kcal</strong>. Preencha seu peso no Perfil para ver a meta de 2,2 g/kg e as sugestões para fechar o dia.</div>';
+ }else{
+  var gap=state.proteinTarget-P;
+  html+='<p class="small" style="margin-top:10px">Proteína do dia montado: <strong>'+P+' g</strong> • Meta do perfil: <strong>'+state.proteinTarget+' g</strong> (2,2 g/kg) • Calorias do dia: <strong>'+K+' kcal</strong>'+(state.kcal?' de ~'+fmt(state.kcal)+' kcal estimadas no Perfil':'')+'.</p>';
+  if(gap>0){
+   html+='<div class="alert"><span class="alertTag">Faltam '+gap+' g de proteína</span><br>';
+   var sw=bestSwap(vis,P);
+   if(sw)html+='Troca que mais ajuda: no <strong>'+escHtml(sw.meal)+'</strong>, troque para <strong>'+escHtml(sw.name)+'</strong> (+'+sw.gain+' g de proteína'+(sw.kcalDelta>0?', +'+sw.kcalDelta+' kcal':sw.kcalDelta<0?', '+sw.kcalDelta+' kcal':'')+').<br><button type="button" class="btn secondary" style="margin-top:8px" onclick="pickMeal('+sw.mi+','+sw.oi+')">Fazer essa troca</button><br>';
+   var picks=suggestComplements(gap,K);
+   if(picks.length){
+    var names=picks.map(function(x){return escHtml(x.c.name)+(x.n>1?' ×'+x.n:'')+' (+'+(x.c.p*x.n)+' g)';}).join(' • ');
+    var pk=picks.reduce(function(a,x){return a+x.c.kcal*x.n;},0);
+    var pp=picks.reduce(function(a,x){return a+x.c.p*x.n;},0);
+    html+='Ou feche com complemento proteico: <strong>'+names+'</strong> — juntos, +'+pp+' g de proteína e '+pk+' kcal'+(state.kcal&&K+pk<=state.kcal?', dentro das suas calorias do dia.':'.')+' Toque nos complementos abaixo para somar no dia.';
+   }
+   if(!sw&&!picks.length)html+='Nenhuma troca ou complemento fecha esse restante sem passar das calorias — aumente a porção de proteína de uma refeição principal.';
+   html+='</div>';
+  }else if(gap===0){
+   html+='<div class="alert ok"><span class="alertTag">Meta batida</span><br>O dia montado soma exatamente os <strong>'+state.proteinTarget+' g</strong> da sua meta de 2,2 g/kg. Proteína em primeiro lugar, do café à ceia.</div>';
+  }else{
+   html+='<div class="alert ok"><span class="alertTag">Meta batida</span><br>O dia montado passa a meta em <strong>'+(-gap)+' g</strong> ('+P+' g de '+state.proteinTarget+' g). Dentro do plano: o que manda é não ficar abaixo — sobrar um pouco não atrapalha.</div>';
+  }
+  if(state.kcal&&K>state.kcal)html+='<div class="alert bad"><span class="alertTag">Calorias acima do estimado</span><br>O dia montado tem '+K+' kcal, acima das ~'+fmt(state.kcal)+' kcal do seu Perfil. Prefira as trocas e complementos com menos calorias (ovo, frango desfiado) e reduza farofa, arroz ou macaxeira de uma refeição.</div>';
+ }
+ html+='<h4 style="margin:16px 0 8px">Complementos proteicos (toque para somar no dia)</h4><div style="display:flex;flex-wrap:wrap;gap:8px">';
+ complements.forEach(function(c,i){
+  var n=extraCount(i); var on=n>0; var mult=n||1;
+  html+='<button type="button" class="btn '+(on?'green':'secondary')+'" style="min-height:40px;padding:8px 13px;font-size:13px" onclick="toggleExtra('+i+')" aria-pressed="'+on+'">'+(on?'✓ ':'+ ')+escHtml(c.name)+(n>1?' ×'+n:'')+' • '+(c.p*mult)+' g • '+(c.kcal*mult)+' kcal</button>';
+ });
+ html+='</div>';
+ box.innerHTML=html;
 }
 function updatePersonal(){
  var likes=document.getElementById('pLikes').value.trim(), dis=document.getElementById('pDislikes').value.trim();
  var txt='';
  if(likes)txt+='Do seu gosto: o cardápio coloca no topo as opções com '+likes+' e marca com ★. ';
- if(dis)txt+='Para evitar: as opções com '+dis+' descem na lista, ganham aviso e mostram a troca equivalente em proteína — a lógica não muda: proteína em primeiro lugar, 30–50 g nas refeições principais e 2,2 g/kg no dia, só muda o alimento. ';
+ if(dis)txt+='Para evitar: as opções com '+dis+' descem na lista, ganham aviso e mostram a troca equivalente em proteína — a lógica não muda: proteína em primeiro lugar, 30 g ou mais nas refeições principais e 2,2 g/kg no dia, só muda o alimento. ';
  if(!likes&&!dis)txt='Personalização: preencha em Perfil os alimentos que você ama e os que não gosta. As opções com o que você ama sobem para o topo e as que têm o que você evita mostram a troca na hora, mantendo a proteína da refeição. Sem preferências preenchidas, vale a ordem tradicional brasileira do cardápio.';
  else txt+='Preferência geral: alimentos tradicionais do Brasil (PF, cuscuz, tapioca, feijoada leve, baião de dois, galinhada, moqueca e escondidinho).';
  document.getElementById('personalNote').textContent=txt;
@@ -981,7 +1140,7 @@ function buildAlertsSteps(){
    var missingProt=wk.elapsed-wk.protHit;
    if(protRatio>=1){alerts.push({kind:'ok',tag:'Proteína na semana',t:'Proteína batida em todos os '+wk.elapsed+' dia(s) com check-in nesta semana'+(state.proteinTarget?' — meta de '+state.proteinTarget+' g/dia':'')+'. É esse ritmo que sustenta o músculo.'});}
    else if(protRatio>=0.7){alerts.push({kind:'warn',tag:'Proteína na semana',t:'Proteína batida em '+wk.protHit+' de '+wk.elapsed+' dias nesta semana ('+protPct+'%). Faltou em '+missingProt+' dia(s) — perto da meta, mas ainda abaixo do ideal de todos os dias.'});addStep('Reforce a proteína no lanche da tarde hoje — tapioca com frango desfiado, cuscuz com ovos e queijo ou escondidinho pequeno de batata-doce com frango. É o lanche que mais salva a meta do dia.','refeicoes','Ir para Refeições →');}
-   else{alerts.push({kind:'bad',tag:'Proteína na semana',t:'Proteína abaixo da meta na semana: só '+wk.protHit+' de '+wk.elapsed+' dias com a proteína batida ('+protPct+'%)'+(state.proteinTarget?', meta de '+state.proteinTarget+' g/dia':'')+'. Esse é hoje o principal freio para ganhar e manter músculo.'});addStep('Reforce a proteína já na próxima refeição: escolha no cardápio uma opção de 30–50 g (PF, galinhada, moqueca ou escondidinho) e some o lanche da tarde proteico.','refeicoes','Ir para Refeições →');addStep('Confira no Relatório em quais dias a proteína escapou nesta semana para ajustar a rotina desses dias.','relatorio','Ver Relatório →');}
+   else{alerts.push({kind:'bad',tag:'Proteína na semana',t:'Proteína abaixo da meta na semana: só '+wk.protHit+' de '+wk.elapsed+' dias com a proteína batida ('+protPct+'%)'+(state.proteinTarget?', meta de '+state.proteinTarget+' g/dia':'')+'. Esse é hoje o principal freio para ganhar e manter músculo.'});addStep('Reforce a proteína já na próxima refeição: escolha no cardápio uma opção reforçada (PF, galinhada, moqueca ou escondidinho) e some o lanche da tarde proteico.','refeicoes','Ir para Refeições →');addStep('Confira no Relatório em quais dias a proteína escapou nesta semana para ajustar a rotina desses dias.','relatorio','Ver Relatório →');}
    /* Treinos planejados não feitos */
    var missed=wk.days.filter(function(x){return !x.future&&x.session&&!(x.ck&&x.ck.train==='1');});
    var missedPast=missed.filter(function(x){return !x.isToday;});
@@ -1277,17 +1436,12 @@ renderMeals();buildSplit();drawTimer();updateReport();
 </script>
 <script>
 (function(){
- /* Chave local SEMPRE com dono: 'planofit-web-v1:<dono>'.
+ /* Chave local SEMPRE com dono: 'planofit-web-v1:<id do usuário logado>'.
     A chave antiga, sem dono ('planofit-web-v1'), misturava os dados de quem
     usava o mesmo navegador e foi aposentada.
-    - Na versão COM login (Vercel, identificada pela tela de login
-      #authGate), a chave antiga é APAGADA na abertura sem o conteúdo ser
-      lido nem aplicado: nenhum dado guardado no navegador entra antes da
-      autenticação, a página abre sempre no plano vazio e quem define o
-      dono é o login — o user_id da conta, com os dados vindos da nuvem.
-    - Nesta versão SEM login, o dono é o perfil deste aparelho ('local') e
-      os dados que já existiam na chave antiga são migrados para a chave
-      com dono, sem perder nada. */
+    O dono só existe DEPOIS do login (script de autenticação, no fim do
+    arquivo): antes da autenticação nada é lido nem gravado no armazenamento
+    local, e o plano abre vazio. */
  var STORAGE_KEY_BASE='planofit-web-v1';
  var ownerId=null;
  var suppressSave=false, saveTimer=null;
@@ -1297,23 +1451,10 @@ renderMeals();buildSplit();drawTimer();updateReport();
  var DEFAULT_PROFILE={};
  PROFILE_IDS.forEach(function(id){var el=document.getElementById(id); DEFAULT_PROFILE[id]=el?el.value:'';});
  function storageKey(){ return ownerId?STORAGE_KEY_BASE+':'+ownerId:null; }
- /* A tela de login (#authGate) só existe na versão com login (Vercel).
-    É a presença dela — nunca o conteúdo do navegador — que decide o
-    comportamento da abertura. */
- var HAS_AUTH_GATE=!!document.getElementById('authGate');
- if(HAS_AUTH_GATE){
-   /* Com login: a chave antiga, sem dono, é apagada SEM o conteúdo ser
-      lido. Nada é migrado e nada é aplicado antes da autenticação. */
-   try{ localStorage.removeItem(STORAGE_KEY_BASE); }catch(e){}
- }else{
-   /* Sem login: migra os dados que já existiam na chave antiga para a
-      chave com dono deste aparelho, sem perder nada. */
-   try{
-     var legacyRaw=localStorage.getItem(STORAGE_KEY_BASE);
-     if(legacyRaw&&!localStorage.getItem(STORAGE_KEY_BASE+':local'))localStorage.setItem(STORAGE_KEY_BASE+':local',legacyRaw);
-     localStorage.removeItem(STORAGE_KEY_BASE);
-   }catch(e){}
- }
+ /* A chave antiga, sem dono, é apagada — nunca migrada nem aplicada:
+    era ela que mostrava os dados de uma conta para outra pessoa no mesmo
+    navegador. */
+ try{ localStorage.removeItem(STORAGE_KEY_BASE); }catch(e){}
  function collectData(){
    var profile={};
    PROFILE_IDS.forEach(function(id){var el=document.getElementById(id); profile[id]=el?el.value:'';});
@@ -1377,7 +1518,11 @@ renderMeals();buildSplit();drawTimer();updateReport();
    if(suppressSave)return;
    var key=storageKey();
    if(!key)return;
-   try{ localStorage.setItem(key, JSON.stringify(collectData())); }catch(e){}
+   var d=collectData();
+   try{ localStorage.setItem(key, JSON.stringify(d)); }catch(e){}
+   /* O script de autenticação define window.__planofitOnSave para gravar os
+      mesmos dados coletados aqui na tabela user_data do usuário logado. */
+   if(typeof window.__planofitOnSave==='function'){ try{ window.__planofitOnSave(d); }catch(e){} }
  }
  function scheduleSave(){ if(suppressSave)return; if(saveTimer)clearTimeout(saveTimer); saveTimer=setTimeout(saveData,300); }
  window.__planofitScheduleSave=scheduleSave;
@@ -1388,9 +1533,6 @@ renderMeals();buildSplit();drawTimer();updateReport();
     vazio ANTES de qualquer dado do novo dono ser aplicado, e a chave do
     dono anterior sai do navegador. */
  window.__planofitSetOwner=function(uid){
-   /* Na versão com login, o perfil do aparelho ('local') nunca é dono:
-      sem autenticação não há dono, e sem dono nada é lido nem salvo. */
-   if(HAS_AUTH_GATE&&uid==='local')uid=null;
    if(ownerId&&ownerId!==uid){ try{ localStorage.removeItem(STORAGE_KEY_BASE+':'+ownerId); }catch(e){} }
    ownerId=uid||null;
    resetData();
@@ -1408,18 +1550,9 @@ renderMeals();buildSplit();drawTimer();updateReport();
      return true;
    }catch(e){ return false; }
  };
- if(HAS_AUTH_GATE){
-   /* Com login (Vercel): NADA é carregado na abertura — a página começa
-      sempre no plano vazio. Quem manda é o script de autenticação: só
-      depois do login ele define o dono (o user_id da conta) e carrega os
-      dados da nuvem (user_data); a cópia local, quando existir, é a
-      escopada por esse user_id. */
- }else{
-   /* Sem login nesta versão: o dono é o perfil local deste aparelho, e os
-      dados dele (já migrados da chave antiga) são aplicados na abertura. */
-   window.__planofitSetOwner('local');
-   window.__planofitLoadLocal();
- }
+ /* Sem login, nenhum dono é definido e nada é aplicado: quem define o dono
+    (id do usuário), carrega os dados da conta e libera o plano é o script de
+    autenticação com Supabase, logo abaixo. */
  /* Salvar automaticamente sempre que algo do plano mudar */
  ['recalc','saveCheckin','pickMeal','changeSet','saveMetric','deleteMetric'].forEach(function(name){
    if(typeof window[name]==='function'){
@@ -1443,230 +1576,178 @@ renderMeals();buildSplit();drawTimer();updateReport();
 </script>
 <script>
 (function(){
+ /* ===== Login com Supabase (e-mail e senha) =====
+    Sem sessão, só a tela de login aparece — o plano fica escondido.
+    Ao entrar: o dono local passa a ser o id do usuário, os dados vêm da
+    tabela user_data (user_id, data jsonb) e são aplicados com
+    window.__planofitApplyData. Conta nova, sem linha em user_data, começa
+    do plano vazio e nada é gravado até a pessoa preencher/salvar algo.
+    Toda alteração do plano passa por window.__planofitCollectData (no
+    script de persistência) e volta para user_data via __planofitOnSave. */
  var SUPABASE_URL='https://gzvkfkdlogvrkcschxlq.supabase.co';
  var SUPABASE_KEY='sb_publishable_87i9GXvlB7DSn5eW8-21Hg_4r4KUria';
- var gate=document.getElementById('authGate');
- var app=document.getElementById('appRoot');
- var emailEl=document.getElementById('authEmail');
- var passEl=document.getElementById('authPassword');
- var msgEl=document.getElementById('authMsg');
- var btnIn=document.getElementById('btnSignIn');
- var btnUp=document.getElementById('btnSignUp');
- var btnOut=document.getElementById('btnSignOut');
- var userEmailEl=document.getElementById('userEmail');
- var toggleBtn=document.getElementById('togglePassword');
- var eyeOpen=document.getElementById('eyeOpenIcon');
- var eyeOff=document.getElementById('eyeOffIcon');
- if(!gate||!app)return;
- /* Sem a biblioteca do Supabase (ex.: sem rede), o plano continua
-    fechado: mostramos o aviso na própria tela de login. */
- if(!window.supabase||!window.supabase.createClient){
-   showMsg('err','Não foi possível carregar o acesso à conta. Confira sua conexão com a internet e recarregue a página.');
-   setBusy(false);
-   return;
+ var APP_URL='https://planofit-six.vercel.app';
+ var sb=null;
+ try{ if(window.supabase&&window.supabase.createClient)sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY); }catch(e){ sb=null; }
+ var currentUserId=null, pendingRecoverySession=null, remoteSaveTimer=null;
+ var authScreen=document.getElementById('authScreen');
+ var appRoot=document.getElementById('appRoot');
+ function showMsg(id,text,kind){
+   var el=document.getElementById(id); if(!el)return;
+   if(!text){el.style.display='none';el.textContent='';return;}
+   el.className='authMsg '+(kind||'info'); el.textContent=text; el.style.display='block';
  }
- var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
- var currentUser=null;
- var loadedFor=null;
- var applyingRemote=false;
- var remoteTimer=null;
- var PROFILE_IDS=['pName','pAge','pSex','pHeight','pWeight','pGoal','pActivity','pDays','pMealCount','pPlace','pLikes','pDislikes'];
- function showMsg(kind,text){
-   if(!msgEl)return;
-   if(!text){msgEl.className='authMsg';msgEl.textContent='';return;}
-   msgEl.className='authMsg show '+kind;
-   msgEl.textContent=text;
- }
- function setBusy(busy,label){
-   [btnIn,btnUp].forEach(function(b){if(b)b.disabled=busy;});
-   if(btnIn)btnIn.textContent=busy?(label||'Aguarde…'):'Entrar';
-   if(btnUp)btnUp.textContent='Criar conta';
- }
+ function authMsg(t,k){ showMsg('authMsg',t,k); }
  function friendlyError(err){
-   var m=(err&&err.message?err.message:'').toLowerCase();
-   if(m.indexOf('invalid login credentials')>-1)return 'E-mail ou senha incorretos. Confira os dados — use o olho para ver a senha — e tente de novo.';
-   if(m.indexOf('email not confirmed')>-1)return 'Seu e-mail ainda não foi confirmado. Abra o e-mail de confirmação que enviamos, clique no link e depois entre por aqui.';
-   if(m.indexOf('user already registered')>-1||m.indexOf('already been registered')>-1)return 'Este e-mail já tem uma conta. Toque em “Entrar” para acessar — ou confirme o e-mail se você acabou de se cadastrar.';
-   if(m.indexOf('password should be at least')>-1)return 'A senha precisa ter pelo menos 6 caracteres.';
-   if(m.indexOf('invalid email')>-1||m.indexOf('unable to validate email')>-1)return 'Este e-mail não parece válido. Confira o endereço digitado.';
-   if(m.indexOf('rate limit')>-1)return 'Muitas tentativas ou e-mails em pouco tempo. Aguarde alguns minutos e tente de novo.';
-   if(m.indexOf('network')>-1||m.indexOf('fetch')>-1)return 'Sem conexão no momento. Confira sua internet e tente de novo.';
-   return err&&err.message?err.message:'Algo deu errado. Tente de novo.';
+   var m=(err&&err.message)?String(err.message):'';
+   if(/invalid login credentials/i.test(m))return 'E-mail ou senha incorretos. Confira os dados — use o olho para ver a senha — e tente de novo.';
+   if(/email not confirmed/i.test(m))return 'Seu e-mail ainda não foi confirmado. Abra o e-mail que enviamos e clique no link de confirmação antes de entrar.';
+   if(/rate limit|too many|over_email_send/i.test(m))return 'Muitas tentativas ou e-mails em pouco tempo. Aguarde alguns minutos e tente de novo.';
+   if(/already registered|already exists/i.test(m))return 'Este e-mail já tem uma conta. Toque em Entrar e use a sua senha.';
+   if(/password should be at least|weak password/i.test(m))return 'A senha precisa ter pelo menos 6 caracteres.';
+   if(/invalid email|unable to validate email/i.test(m))return 'Digite um e-mail válido para continuar.';
+   return m?('Não deu certo: '+m):'Algo deu errado. Tente de novo.';
  }
- /* Olho da senha: mostra / esconde o que foi digitado */
- if(toggleBtn&&passEl){
-   toggleBtn.addEventListener('click',function(){
-     var show=passEl.type==='password';
-     passEl.type=show?'text':'password';
-     toggleBtn.setAttribute('aria-pressed',show?'true':'false');
-     toggleBtn.setAttribute('aria-label',show?'Esconder senha':'Mostrar senha');
-     if(eyeOpen)eyeOpen.style.display=show?'none':'block';
-     if(eyeOff)eyeOff.style.display=show?'block':'none';
-     passEl.focus();
-   });
+ function setBusy(b){ ['btnSignIn','btnSignUp','btnForgot'].forEach(function(id){var el=document.getElementById(id); if(el)el.disabled=b;}); }
+ function readCreds(){
+   var email=(document.getElementById('authEmail').value||'').trim();
+   var password=document.getElementById('authPassword').value||'';
+   if(!email){ authMsg('Digite seu e-mail para continuar.','err'); return null; }
+   if(!password){ authMsg('Digite sua senha para continuar.','err'); return null; }
+   return {email:email,password:password};
  }
- function showGate(){
-   gate.style.display='flex';
-   app.style.display='none';
- }
- function showApp(){
-   gate.style.display='none';
-   app.style.display='';
- }
- function isEmptyData(d){
-   if(!d)return true;
-   var prof=d.profile||{};
-   var hasProfile=PROFILE_IDS.some(function(id){return String(prof[id]||'').trim()!=='';});
-   var hasCheckins=Array.isArray(d.checkins)&&d.checkins.length>0;
-   var hasMetrics=Array.isArray(d.metrics)&&d.metrics.length>0;
-   var hasProgress=d.exState&&Object.keys(d.exState).some(function(k){var e=d.exState[k];return e&&(e.done>0||String(e.weight||'').trim()!=='');});
-   var hasMeals=Array.isArray(d.mealSel)&&d.mealSel.some(function(v){return v!==0;});
-   return !(hasProfile||hasCheckins||hasMetrics||hasProgress||hasMeals||d.proteinTarget);
- }
- function scheduleRemoteSave(){
-   if(!currentUser||applyingRemote)return;
-   if(remoteTimer)clearTimeout(remoteTimer);
-   remoteTimer=setTimeout(saveRemote,700);
- }
- function saveRemote(){
-   if(!currentUser||applyingRemote)return;
-   if(!window.__planofitCollectData)return;
-   var data=null;
-   try{data=window.__planofitCollectData();}catch(e){return;}
-   if(!data||isEmptyData(data))return;
-   var uid=currentUser.id;
-   sb.from('user_data').upsert({user_id:uid,data:data},{onConflict:'user_id'}).then(function(res){
-     if(res&&res.error)console.warn('PlanoFit: erro ao salvar na nuvem',res.error.message||res.error);
-   });
- }
- window.__planofitSaveRemote=scheduleRemoteSave;
- /* Salva na nuvem sempre que o plano mudar de verdade — as mesmas
-    ações que já salvam a cópia local: salvar o perfil (recalc),
-    check-in, escolha de refeição, séries/peso e medições. */
- ['recalc','saveCheckin','pickMeal','changeSet','saveMetric','deleteMetric'].forEach(function(name){
-   if(typeof window[name]==='function'&&!window[name].__pfRemote){
-     var orig=window[name];
-     var wrapped=function(){var r=orig.apply(this,arguments);scheduleRemoteSave();return r;};
-     wrapped.__pfRemote=true;
-     window[name]=wrapped;
-   }
- });
- document.addEventListener('change',function(e){
-   var id=e.target&&e.target.id?e.target.id:'';
-   if(PROFILE_IDS.indexOf(id)>-1||id.indexOf('w-')===0)scheduleRemoteSave();
- });
- document.addEventListener('input',function(e){
-   var id=e.target&&e.target.id?e.target.id:'';
-   if(id==='pLikes'||id==='pDislikes'||id==='pName')scheduleRemoteSave();
- });
- function loadAndShow(user){
-   if(loadedFor===user.id){showApp();return;}
-   loadedFor=user.id;
-   currentUser=user;
-   if(userEmailEl)userEmailEl.textContent=user.email||'';
-   /* 1) Define o dono ANTES de aplicar qualquer dado: isso limpa a
-      tela para o plano vazio e apaga a chave local do dono anterior. */
-   if(window.__planofitSetOwner)window.__planofitSetOwner(user.id);
-   /* 2) Busca os dados DESTA conta na nuvem. */
-   sb.from('user_data').select('data').eq('user_id',user.id).maybeSingle().then(function(res){
-     if(currentUser&&currentUser.id!==user.id)return;
-     if(res&&res.error){
-       console.warn('PlanoFit: erro ao carregar dados',res.error.message||res.error);
-       showApp();
-       return;
-     }
-     var row=res?res.data:null;
-     if(row&&row.data){
-       applyingRemote=true;
-       try{if(window.__planofitApplyData)window.__planofitApplyData(row.data);}catch(e){}
-       /* Dá tempo do apply terminar (ele liga/desliga o suppress
-          interno) antes de liberar o salvamento remoto. */
-       setTimeout(function(){applyingRemote=false;},600);
-     }
-     /* Sem linha em user_data: conta nova — fica o plano vazio que o
-        SetOwner acabou de deixar, e NADA é gravado (nem local, nem
-        nuvem) até a pessoa preencher e salvar algo. */
-     showApp();
-   },function(){
-     if(currentUser&&currentUser.id===user.id)showApp();
-   });
- }
- function handleSignedOut(){
-   var hadUser=!!currentUser;
-   currentUser=null;
-   loadedFor=null;
-   if(remoteTimer){clearTimeout(remoteTimer);remoteTimer=null;}
-   /* Limpa o estado e a chave local do usuário anterior. */
-   if(window.__planofitSetOwner)window.__planofitSetOwner(null);
-   else if(window.__planofitResetData)window.__planofitResetData();
-   if(passEl)passEl.value='';
-   if(hadUser)showMsg('info','Você saiu da conta. Entre de novo para ver seu plano.');
-   showGate();
- }
- document.getElementById('authForm').addEventListener('submit',function(ev){
-   ev.preventDefault();
-   doSignIn();
- });
- function credentials(){
-   return {email:(emailEl.value||'').trim(),password:passEl.value||''};
- }
- function doSignIn(){
-   var c=credentials();
-   if(!c.email||!c.password){showMsg('err','Preencha seu e-mail e sua senha para entrar.');return;}
-   showMsg('',''); setBusy(true,'Entrando…');
+ window.togglePw=function(inputId,btnId){
+   var inp=document.getElementById(inputId), btn=document.getElementById(btnId);
+   if(!inp)return;
+   var show=inp.type==='password';
+   inp.type=show?'text':'password';
+   if(btn){ btn.classList.toggle('show',show); btn.setAttribute('aria-label',show?'Esconder senha':'Mostrar senha'); }
+ };
+ window.pfSignIn=function(){
+   if(!sb){ authMsg('Não foi possível conectar ao serviço de login. Verifique sua internet e recarregue a página.','err'); return; }
+   var c=readCreds(); if(!c)return;
+   setBusy(true); authMsg('Entrando…','info');
    sb.auth.signInWithPassword({email:c.email,password:c.password}).then(function(res){
      setBusy(false);
-     if(res.error){showMsg('err',friendlyError(res.error));return;}
-     showMsg('','');
-     /* onAuthStateChange / getSession cuidam de carregar os dados. */
-     if(res.data&&res.data.user)loadAndShow(res.data.user);
+     if(res.error){ authMsg(friendlyError(res.error),'err'); return; }
+     /* Quem abre o plano e carrega os dados é o onAuthStateChange (SIGNED_IN). */
+   }).catch(function(e){ setBusy(false); authMsg(friendlyError(e),'err'); });
+ };
+ window.pfSignUp=function(){
+   if(!sb){ authMsg('Não foi possível conectar ao serviço de login. Verifique sua internet e recarregue a página.','err'); return; }
+   var c=readCreds(); if(!c)return;
+   setBusy(true); authMsg('Criando sua conta…','info');
+   sb.auth.signUp({email:c.email,password:c.password,options:{emailRedirectTo:APP_URL}}).then(function(res){
+     setBusy(false);
+     if(res.error){ authMsg(friendlyError(res.error),'err'); return; }
+     var user=res.data&&res.data.user, session=res.data&&res.data.session;
+     if(user&&!session){
+       authMsg('Conta criada! Enviamos um e-mail de confirmação para '+c.email+'. Abra o e-mail, clique no link de confirmação e depois entre com a sua senha.','ok');
+     }else if(session){
+       authMsg('Conta criada! Entrando no seu plano…','ok');
+     }else{
+       authMsg('Conta criada! Se pedirmos confirmação, abra o e-mail que enviamos e clique no link antes de entrar.','ok');
+     }
+   }).catch(function(e){ setBusy(false); authMsg(friendlyError(e),'err'); });
+ };
+ window.pfForgot=function(){
+   if(!sb){ authMsg('Não foi possível conectar ao serviço de login. Verifique sua internet e recarregue a página.','err'); return; }
+   var email=(document.getElementById('authEmail').value||'').trim();
+   if(!email){ authMsg('Digite seu e-mail no campo acima e toque de novo em “Esqueci minha senha” — é para ele que enviamos o link de redefinição.','err'); return; }
+   setBusy(true);
+   sb.auth.resetPasswordForEmail(email,{redirectTo:APP_URL}).then(function(res){
+     setBusy(false);
+     if(res.error){ authMsg(friendlyError(res.error),'err'); return; }
+     authMsg('Enviamos um e-mail de redefinição de senha para '+email+'. Verifique sua caixa de entrada (e a pasta de spam), abra o link e crie uma senha nova.','ok');
+   }).catch(function(e){ setBusy(false); authMsg(friendlyError(e),'err'); });
+ };
+ window.pfSaveNewPassword=function(){
+   var np=document.getElementById('newPassword').value||'';
+   if(np.length<6){ showMsg('recoveryMsg','A nova senha precisa ter pelo menos 6 caracteres.','err'); return; }
+   if(!sb){ showMsg('recoveryMsg','Não foi possível conectar ao serviço de login. Verifique sua internet e recarregue a página.','err'); return; }
+   sb.auth.updateUser({password:np}).then(function(res){
+     if(res.error){ showMsg('recoveryMsg',friendlyError(res.error),'err'); return; }
+     showMsg('recoveryMsg','Senha nova salva! Entrando no seu plano…','ok');
+     var s=pendingRecoverySession; pendingRecoverySession=null;
+     document.getElementById('recoveryForm').style.display='none';
+     document.getElementById('loginForm').style.display='';
+     if(s)enterApp(s);
+   }).catch(function(e){ showMsg('recoveryMsg',friendlyError(e),'err'); });
+ };
+ window.pfSignOut=function(){
+   function done(){ clearSessionUI(); }
+   if(sb){ sb.auth.signOut().then(done).catch(done); }else{ done(); }
+ };
+ function clearSessionUI(){
+   currentUserId=null; pendingRecoverySession=null;
+   /* Limpa o estado e remove a chave local do usuário anterior. */
+   if(typeof window.__planofitSetOwner==='function')window.__planofitSetOwner(null);
+   if(appRoot)appRoot.style.display='none';
+   if(authScreen)authScreen.style.display='';
+   var pw=document.getElementById('authPassword'); if(pw)pw.value='';
+   authMsg('','info');
+ }
+ function enterApp(session){
+   if(!session||!session.user)return;
+   var uid=session.user.id;
+   if(currentUserId===uid&&appRoot&&appRoot.style.display!=='none')return;
+   currentUserId=uid;
+   /* SetOwner limpa a tela para o plano vazio e apaga a chave local do dono
+      anterior antes de qualquer dado desta conta ser aplicado. */
+   if(typeof window.__planofitSetOwner==='function')window.__planofitSetOwner(uid);
+   var emailEl=document.getElementById('accountEmail'); if(emailEl)emailEl.textContent=session.user.email||'';
+   function reveal(){
+     if(currentUserId!==uid)return;
+     if(authScreen)authScreen.style.display='none';
+     if(appRoot)appRoot.style.display='';
+   }
+   if(!sb){ reveal(); return; }
+   sb.from('user_data').select('data').eq('user_id',uid).maybeSingle().then(function(res){
+     if(currentUserId!==uid)return; /* a conta trocou no meio do caminho */
+     if(!res.error&&res.data&&res.data.data&&typeof window.__planofitApplyData==='function'){
+       window.__planofitApplyData(res.data.data);
+     }
+     /* Sem linha em user_data: conta nova — o plano continua vazio e nada é
+        gravado até a pessoa preencher/salvar algo. */
+     reveal();
+   }).catch(function(){ reveal(); });
+ }
+ /* Salvamento na conta: chamado pelo script de persistência com os dados de
+    window.__planofitCollectData sempre que algo do plano muda (perfil,
+    check-ins, medições, escolhas de refeições e progresso dos exercícios). */
+ window.__planofitOnSave=function(data){
+   if(!sb||!currentUserId)return;
+   if(remoteSaveTimer)clearTimeout(remoteSaveTimer);
+   var uid=currentUserId, snapshot=data;
+   remoteSaveTimer=setTimeout(function(){
+     if(currentUserId!==uid)return;
+     try{ sb.from('user_data').upsert({user_id:uid,data:snapshot},{onConflict:'user_id'}).then(function(){},function(){}); }catch(e){}
+   },700);
+ };
+ ['authEmail','authPassword'].forEach(function(id){
+   var el=document.getElementById(id);
+   if(el)el.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); window.pfSignIn(); } });
+ });
+ if(sb){
+   sb.auth.getSession().then(function(res){
+     var s=res.data&&res.data.session;
+     if(s)enterApp(s);
+   }).catch(function(){});
+   sb.auth.onAuthStateChange(function(event,session){
+     if(event==='PASSWORD_RECOVERY'&&session){
+       pendingRecoverySession=session;
+       if(appRoot)appRoot.style.display='none';
+       if(authScreen)authScreen.style.display='';
+       document.getElementById('loginForm').style.display='none';
+       document.getElementById('recoveryForm').style.display='';
+       return;
+     }
+     if(event==='SIGNED_IN'&&session)enterApp(session);
+     if(event==='SIGNED_OUT'&&currentUserId)clearSessionUI();
    });
  }
- if(btnUp)btnUp.addEventListener('click',function(){
-   var c=credentials();
-   if(!c.email||!c.password){showMsg('err','Para criar a conta, preencha um e-mail e uma senha (mínimo de 6 caracteres) e toque em “Criar conta”.');return;}
-   if(c.password.length<6){showMsg('err','A senha precisa ter pelo menos 6 caracteres. Use o olho para conferir o que digitou.');return;}
-   showMsg('',''); setBusy(true,'Criando conta…');
-   sb.auth.signUp({email:c.email,password:c.password}).then(function(res){
-     setBusy(false);
-     if(res.error){showMsg('err',friendlyError(res.error));return;}
-     var user=res.data?res.data.user:null;
-     var session=res.data?res.data.session:null;
-     /* E-mail já cadastrado: o Supabase devolve um usuário sem
-        identidades quando a conta já existe. */
-     if(user&&user.identities&&user.identities.length===0){
-       showMsg('err','Este e-mail já tem uma conta. Toque em “Entrar” para acessar — ou confirme o e-mail se você acabou de se cadastrar.');
-       return;
-     }
-     if(session&&user){
-       showMsg('ok','Conta criada e você já entrou! Seu plano começa vazio — preencha o Perfil para montar o seu.');
-       loadAndShow(user);
-       return;
-     }
-     /* Sem sessão: o cadastro exige confirmação de e-mail. */
-     showMsg('ok','Conta criada! Agora confirme seu e-mail para entrar: enviamos uma mensagem para '+c.email+' — abra o e-mail e clique no link de confirmação. Depois volte aqui e toque em “Entrar”.');
-     if(passEl)passEl.value='';
-   });
- });
- if(btnOut)btnOut.addEventListener('click',function(){
-   sb.auth.signOut().then(function(){handleSignedOut();},function(){handleSignedOut();});
- });
- /* Sessão: restaura quem já estava logado neste aparelho e reage a
-    login, logout e troca de conta. Nenhum dado do plano é aplicado
-    antes desta confirmação de autenticação. */
- sb.auth.getSession().then(function(res){
-   var session=res&&res.data?res.data.session:null;
-   if(session&&session.user)loadAndShow(session.user);
-   else showGate();
- });
- sb.auth.onAuthStateChange(function(event,session){
-   if(session&&session.user){
-     if(event==='SIGNED_IN'||event==='TOKEN_REFRESHED'||event==='INITIAL_SESSION')loadAndShow(session.user);
-   }else if(event==='SIGNED_OUT'){
-     handleSignedOut();
-   }
- });
- showGate();
+ /* Se o serviço de login não carregar, os botões Entrar/Criar conta avisam
+    na hora do toque (ver pfSignIn/pfSignUp) — a tela abre limpa. */
 })();
 </script>
 </body>
